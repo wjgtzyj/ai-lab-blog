@@ -100,7 +100,7 @@ params:
 menu:
   main:
     - identifier: posts
-      name: 实验日志
+      name: 试验日志
       url: /posts/
       weight: 10
     - identifier: archives
