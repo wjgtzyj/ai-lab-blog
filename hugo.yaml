@@ -70,6 +70,19 @@ params:
       - title: "田野清晨"
         artist: "AI 原创轻音乐"
         src: "music/field-morning.m4a"
+  contact:
+    email: "lckrzyj@gmail.com"
+  comments: true
+  giscus:
+    repo: "wjgtzyj/ai-lab-blog"
+    repoId: "R_kgDOWfJTgQ"
+    category: "Announcements"
+    categoryId: "DIC_kwDOWfJTgc4DONBh"
+    mapping: "pathname"
+    strict: "0"
+    reactionsEnabled: "1"
+    inputPosition: "top"
+    lang: "zh-CN"
   homeInfoParams:
     Title: "Hi，我是坚哥 👋"
     Content: |

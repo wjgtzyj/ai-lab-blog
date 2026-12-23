@@ -4,6 +4,7 @@ url: "/about/"
 summary: "about"
 ShowToc: false
 ShowBreadCrumbs: false
+comments: false
 ---
 
 你好，我是**坚哥**，一个 50+ 的普通上班族。
@@ -19,3 +20,10 @@ ShowBreadCrumbs: false
 我不是专业程序员，写的都是大白话和实际过程，希望能给同样爱折腾的朋友一点参考。
 
 > 说明：本站仅为个人业余记录，不代表任何单位立场，也不涉及工作信息。
+
+## 联系我
+
+- 📮 邮箱：{{< contact-email >}}
+- 🐙 GitHub：[wjgtzyj](https://github.com/wjgtzyj)
+
+欢迎交流 AI Agent、Docker、NAS 和各种折腾心得，看到都会尽量回复。

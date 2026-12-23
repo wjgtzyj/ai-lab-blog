@@ -11,6 +11,10 @@
     {{- end }}
     <div class="side-brand"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></div>
     <p class="side-about">{{ site.Params.sidebar.about | default site.Params.description }}</p>
+    {{- with site.Params.contact.email }}
+    {{- $parts := split . "@" }}
+    <p class="side-contact">📮 <a class="js-email" href="#" data-u="{{ index $parts 0 }}" data-d="{{ index $parts 1 }}" rel="nofollow">{{ index $parts 0 }} [at] {{ index $parts 1 }}</a></p>
+    {{- end }}
   </section>
 
   <nav class="side-card side-nav" aria-label="站内导航">

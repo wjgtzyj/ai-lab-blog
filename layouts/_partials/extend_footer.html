@@ -101,3 +101,17 @@
 </script>
 {{- end }}
 {{- end }}
+
+<script>
+(function () {
+  document.querySelectorAll('a.js-email').forEach(function (a) {
+    var u = a.getAttribute('data-u');
+    var d = a.getAttribute('data-d');
+    if (!u || !d) return;
+    var email = u + '@' + d;
+    a.href = 'mailto:' + email;
+    a.textContent = email;
+    a.title = '发邮件联系：' + email;
+  });
+})();
+</script>

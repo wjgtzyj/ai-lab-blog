@@ -1,0 +1,4 @@
+{{- with site.Params.contact.email }}
+{{- $parts := split . "@" }}
+<a class="js-email" href="#" data-u="{{ index $parts 0 }}" data-d="{{ index $parts 1 }}" rel="nofollow">{{ index $parts 0 }} [at] {{ index $parts 1 }}</a>
+{{- end }}
