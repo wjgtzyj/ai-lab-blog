@@ -138,7 +138,13 @@
     var list = document.getElementById('sideSearchResults');
     var hint = document.getElementById('sideSearchHint');
     var clear = document.getElementById('sideSearchClear');
-    if (!list || !hint) return;
+    if (!list) return;
+
+    function setHint(text, show) {
+      if (!hint) return;
+      hint.textContent = text || '';
+      hint.hidden = !show;
+    }
 
     queryVersion += 1;
     var version = queryVersion;
@@ -150,16 +156,14 @@
     if (!query) {
       list.hidden = true;
       list.replaceChildren();
-      hint.hidden = false;
-      hint.textContent = '输入关键词，站内结果直接显示在这里';
+      setHint('', false);
       return;
     }
 
-    hint.hidden = false;
-    hint.textContent = '正在搜索…';
+    setHint('', false);
 
     if (!indexUrl) {
-      hint.textContent = '搜索索引地址缺失，可按回车用 Bing 搜全网';
+      setHint('搜索索引地址缺失，可按回车用 Bing 搜全网', true);
       return;
     }
 
@@ -172,14 +176,13 @@
         var results = searchDocs(docs, query);
         list.hidden = false;
         renderResults(list, results, query);
-        hint.hidden = true;
+        setHint('', false);
       })
       .catch(function (err) {
         if (version !== queryVersion) return;
         console.error(err);
         list.hidden = true;
-        hint.hidden = false;
-        hint.textContent = '搜索索引加载失败，可按回车用 Bing 搜全网';
+        setHint('搜索索引加载失败，可按回车用 Bing 搜全网', true);
       });
   }
 
