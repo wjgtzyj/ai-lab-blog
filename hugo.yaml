@@ -1,0 +1,84 @@
+baseURL: "https://wjgtzyj.github.io/ai-lab-blog/"
+title: "坚哥的 AI 试验田"
+theme: PaperMod
+
+locale: "zh-CN"
+defaultContentLanguage: "zh"
+hasCJKLanguage: true
+enableRobotsTXT: true
+enableEmoji: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+pagination:
+  pagerSize: 10
+
+params:
+  env: production
+  title: "坚哥的 AI 试验田"
+  description: "一个 50+ 上班族的 AI Agent 折腾笔记"
+  keywords: ["AI Agent", "Dify", "Open WebUI", "极空间", "NAS", "OpenList", "折腾笔记"]
+  author: "坚哥"
+  DateFormat: "2006-01-02"
+  defaultTheme: auto
+  disableThemeToggle: false
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  UseHugoToc: true
+  ShowToc: false
+  TocOpen: false
+  hideFooter: false
+  disableSpecial1stPost: true
+  ShowFullTextinRSS: true
+  assets:
+    favicon: "favicon.svg"
+    favicon16x16: "favicon.svg"
+    favicon32x32: "favicon.svg"
+  homeInfoParams:
+    Title: "Hi，我是坚哥 👋"
+    Content: |
+      一个 50+ 的普通上班族，业余喜欢琢磨 AI Agent、本地大模型和家庭服务器。
+
+      这里是我的「AI 试验田」，记录折腾过程、踩过的坑和一点小成果。
+  socialIcons:
+    - name: github
+      title: GitHub
+      url: "https://github.com/wjgtzyj"
+    - name: rss
+      title: RSS
+      url: "index.xml"
+
+menu:
+  main:
+    - identifier: posts
+      name: 实验日志
+      url: /posts/
+      weight: 10
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 20
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 30
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 40
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: true
+    lineNos: false
+    style: monokai

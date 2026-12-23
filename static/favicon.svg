@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#065f46"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- 天线 -->
+  <line x1="64" y1="20" x2="64" y2="38" stroke="#ecfdf5" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="64" cy="17" r="6" fill="#fbbf24"/>
+  <!-- 叶子 -->
+  <path d="M64 38 C 78 26, 92 30, 94 32 C 88 46, 76 48, 64 38 Z" fill="#86efac"/>
+  <!-- 机器人脸 -->
+  <rect x="22" y="40" width="84" height="60" rx="18" fill="#f8fafc"/>
+  <circle cx="46" cy="68" r="8" fill="#0f766e"/>
+  <circle cx="82" cy="68" r="8" fill="#0f766e"/>
+  <circle cx="48.5" cy="65.5" r="2.5" fill="#f8fafc"/>
+  <circle cx="84.5" cy="65.5" r="2.5" fill="#f8fafc"/>
+  <path d="M48 84 Q64 96 80 84" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+  <!-- 两侧耳 -->
+  <rect x="14" y="58" width="8" height="24" rx="4" fill="#fbbf24"/>
+  <rect x="106" y="58" width="8" height="24" rx="4" fill="#fbbf24"/>
+</svg>
