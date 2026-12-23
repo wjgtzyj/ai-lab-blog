@@ -114,6 +114,8 @@
       if (newDesc && curDesc) curDesc.setAttribute('content', newDesc.getAttribute('content'));
 
       main.innerHTML = newMain.innerHTML;
+      document.body.className = doc.body.className || '';
+      document.body.classList.remove('sidebar-open');
       if (newSidebar) {
         var side = newSidebar.cloneNode(true);
         if (sidebar) {
@@ -131,6 +133,7 @@
       if (push) history.pushState({ pjax: true }, '', url.href);
       updateHeaderActive(url);
       window.scrollTo(0, 0);
+      document.dispatchEvent(new CustomEvent('pjax:loaded'));
     } catch (err) {
       window.location.href = url.href;
       return;

@@ -455,7 +455,11 @@ body > .field-footer-tag {
     }
 }
 
-/* 竖屏或分屏的电脑/平板：不藏右侧栏，正文和侧栏一起变窄 */
+.reading-sidebar-toggle {
+    display: none;
+}
+
+/* 竖屏或分屏的电脑/平板：列表页保留两栏；阅读文章页默认收起侧栏，正文占满宽度 */
 @media screen and (max-width: 960px) and (min-width: 701px) {
     :root {
         --sidebar-width: 200px;
@@ -547,6 +551,112 @@ body > .field-footer-tag {
         max-width: calc(100% - 28px);
         padding-left: 14px;
         padding-right: 14px;
+    }
+
+    /* 文章阅读页：侧边栏收起，正文变宽 */
+    .single-page .site-layout {
+        display: block;
+        max-width: calc(var(--main-width) + var(--gap) * 2);
+        margin: 0 auto;
+        padding: 14px 14px 0;
+    }
+
+    .single-page .site-layout .main {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .single-page .sidebar {
+        display: none;
+    }
+
+    .single-page .footer {
+        max-width: calc(var(--main-width) + var(--gap) * 2);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* 文章页右边缘的小标签：随时展开 / 收起侧边栏 */
+    .single-page .reading-sidebar-toggle {
+        position: fixed;
+        top: 46%;
+        right: 0;
+        z-index: 76;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        width: 30px;
+        padding: 10px 2px;
+        border: 1px solid var(--border);
+        border-right: 0;
+        border-radius: 10px 0 0 10px;
+        background: color-mix(in srgb, var(--entry) 94%, transparent);
+        color: var(--secondary);
+        font-size: 11px;
+        line-height: 1.2;
+        cursor: pointer;
+        box-shadow: -3px 4px 14px rgba(30, 80, 45, 0.14);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transform: translateY(-50%);
+        transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .single-page .reading-sidebar-toggle:hover,
+    .single-page .reading-sidebar-toggle:focus-visible {
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+
+    .reading-sidebar-toggle-icon {
+        font-size: 16px;
+        line-height: 0.8;
+    }
+
+    .reading-sidebar-toggle-text {
+        writing-mode: vertical-rl;
+        letter-spacing: 2px;
+    }
+
+    .single-page.sidebar-open .reading-sidebar-toggle {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+    }
+
+    :root[data-theme="dark"] .single-page.sidebar-open .reading-sidebar-toggle {
+        color: #0e1c13;
+    }
+
+    .single-page.sidebar-open::before {
+        content: "";
+        position: fixed;
+        top: var(--header-height);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 55;
+        background: rgba(10, 30, 18, 0.22);
+    }
+
+    .single-page.sidebar-open .sidebar {
+        position: fixed;
+        top: calc(var(--header-height) + 10px);
+        right: 40px;
+        bottom: 12px;
+        z-index: 70;
+        display: flex;
+        width: min(300px, calc(100vw - 76px));
+        max-height: none;
+        padding: 12px;
+        gap: 10px;
+        overflow-y: auto;
+        background: var(--theme);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(20, 60, 35, 0.22);
     }
 }
 
