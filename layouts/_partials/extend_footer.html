@@ -16,43 +16,44 @@
 
 {{- if site.Params.music.enable }}
 {{- with site.Params.music.tracks }}
-<div class="bgm-player" id="bgmPlayer" data-volume="{{ site.Params.music.volume | default 0.35 }}" aria-label="背景音乐播放器">
-  <audio id="bgmAudio" preload="metadata"></audio>
-  <button type="button" id="bgmToggle" class="bgm-btn" aria-label="播放背景音乐" title="播放 / 暂停背景音乐">
-    <span class="bgm-icon" id="bgmIcon" aria-hidden="true">♪</span>
-  </button>
-  <div class="bgm-info">
-    <div class="bgm-title" id="bgmTitle">{{ (index . 0).title }}</div>
-    <div class="bgm-artist" id="bgmArtist">{{ (index . 0).artist | default "背景音乐" }}</div>
-  </div>
-  {{- if gt (len .) 1 }}
-  <button type="button" id="bgmNext" class="bgm-next" aria-label="下一首" title="下一首">⏭</button>
-  {{- end }}
-</div>
+<audio id="bgmAudio" preload="metadata"></audio>
 <script>
 (function () {
   var tracks = [
   {{- range . }}
-    { title: {{ .title | jsonify | safeJS }}, artist: {{ .artist | default "" | jsonify | safeJS }}, src: {{ .src | relURL | jsonify | safeJS }} },
+    { title: {{ .title | jsonify | safeJS }}, src: {{ .src | relURL | jsonify | safeJS }} },
   {{- end }}
   ];
-  var player = document.getElementById('bgmPlayer');
-  if (!player || !tracks.length) return;
   var audio = document.getElementById('bgmAudio');
-  var toggle = document.getElementById('bgmToggle');
-  var icon = document.getElementById('bgmIcon');
-  var titleEl = document.getElementById('bgmTitle');
-  var artistEl = document.getElementById('bgmArtist');
-  var nextBtn = document.getElementById('bgmNext');
-  var idx = 0;
+  var menu = document.getElementById('menu');
+  if (!audio || !tracks.length || !menu) return;
 
-  audio.volume = parseFloat(player.dataset.volume || '0.35');
+  var toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.id = 'bgmToggle';
+  toggle.className = 'bgm-btn';
+  var icon = document.createElement('span');
+  icon.id = 'bgmIcon';
+  icon.className = 'bgm-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = '♪';
+  toggle.appendChild(icon);
+
+  var item = document.createElement('li');
+  item.className = 'menu-music-item';
+  item.appendChild(toggle);
+  menu.insertBefore(item, menu.firstChild);
+
+  var idx = 0;
+  audio.volume = {{ site.Params.music.volume | default 0.35 }};
   audio.preload = 'metadata';
 
   function setPlaying(playing) {
-    player.classList.toggle('playing', playing);
+    toggle.classList.toggle('playing', playing);
     icon.textContent = playing ? '❚❚' : '♪';
-    toggle.setAttribute('aria-label', playing ? '暂停背景音乐' : '播放背景音乐');
+    var label = (playing ? '正在播放：' : '播放背景音乐：') + tracks[idx].title + (playing ? '（点击暂停）' : '');
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
   }
 
   function playCurrent() {
@@ -61,18 +62,15 @@
 
   function loadTrack(i, play) {
     idx = (i + tracks.length) % tracks.length;
-    var t = tracks[idx];
-    audio.src = t.src;
-    titleEl.textContent = t.title;
-    artistEl.textContent = t.artist || '背景音乐';
-    if (play) playCurrent();
+    audio.src = tracks[idx].src;
+    if (play) {
+      playCurrent();
+    } else {
+      setPlaying(false);
+    }
   }
 
   toggle.addEventListener('click', function () {
-    if (!audio.src) {
-      loadTrack(0, true);
-      return;
-    }
     if (audio.paused) {
       playCurrent();
     } else {
@@ -80,12 +78,6 @@
       setPlaying(false);
     }
   });
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', function () {
-      loadTrack(idx + 1, !audio.paused);
-    });
-  }
 
   audio.addEventListener('ended', function () {
     if (tracks.length > 1) {
@@ -100,8 +92,7 @@
   audio.addEventListener('play', function () { setPlaying(true); });
 
   audio.src = tracks[0].src;
-  titleEl.textContent = tracks[0].title;
-  artistEl.textContent = tracks[0].artist || '背景音乐';
+  setPlaying(false);
 })();
 </script>
 {{- end }}

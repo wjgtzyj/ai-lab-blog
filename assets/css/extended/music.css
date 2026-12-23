@@ -1,128 +1,51 @@
-/* ===== 背景音乐播放器 ===== */
+/* ===== 背景音乐：顶部导航里的小图标 ===== */
 
-.bgm-player {
-    position: fixed;
-    left: 18px;
-    bottom: 18px;
-    z-index: 80;
+.menu-music-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    max-width: 270px;
-    padding: 8px 12px 8px 8px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--entry) 92%, transparent);
-    box-shadow: 0 8px 24px rgba(30, 80, 45, 0.16);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.bgm-player:hover,
-.bgm-player.playing {
-    border-color: var(--accent);
-}
-
-.bgm-player.playing {
-    box-shadow: 0 8px 24px rgba(30, 80, 45, 0.22);
 }
 
 .bgm-btn {
-    flex: 0 0 auto;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 26px;
+    height: 26px;
     padding: 0;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 50%;
-    background: var(--accent);
-    color: #ffffff;
-    font-size: 16px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
     line-height: 1;
     cursor: pointer;
-    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
-}
-
-:root[data-theme="dark"] .bgm-btn {
-    color: #0e1c13;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .bgm-btn:hover {
-    transform: scale(1.06);
-    filter: brightness(1.05);
+    border-color: var(--accent);
+    transform: scale(1.05);
 }
 
-.bgm-player.playing .bgm-btn {
-    box-shadow: 0 0 0 4px var(--accent-soft);
+.bgm-btn.playing {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #ffffff;
 }
 
-.bgm-info {
-    min-width: 0;
-    line-height: 1.35;
+:root[data-theme="dark"] .bgm-btn.playing {
+    color: #0e1c13;
 }
 
-.bgm-title {
-    max-width: 150px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--primary);
+.bgm-icon {
+    display: block;
+    line-height: 1;
 }
 
-.bgm-artist {
-    max-width: 150px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 11px;
-    color: var(--secondary);
-}
-
-.bgm-next {
-    flex: 0 0 auto;
-    padding: 4px;
-    border: none;
-    background: transparent;
-    color: var(--secondary);
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.bgm-next:hover {
-    color: var(--accent);
-}
-
-@media screen and (max-width: 520px) {
-    .bgm-player {
-        left: 10px;
-        bottom: 10px;
-        gap: 8px;
-        max-width: calc(100vw - 20px);
-        padding: 6px 10px 6px 6px;
-    }
-
+@media screen and (max-width: 680px) {
     .bgm-btn {
-        width: 34px;
-        height: 34px;
-        font-size: 14px;
-    }
-
-    .bgm-info {
-        flex: 1;
-    }
-
-    .bgm-title,
-    .bgm-artist {
-        max-width: 100%;
-    }
-
-    .bgm-next {
-        padding: 6px;
-        font-size: 15px;
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
     }
 }
