@@ -28,6 +28,13 @@
     color: var(--secondary);
     font-size: 12px;
     font-weight: 400;
+    text-align: center;
+}
+
+.side-search-input:placeholder-shown {
+    padding-left: 12px;
+    padding-right: 12px;
+    text-align: center;
 }
 
 .side-search-input:focus {
