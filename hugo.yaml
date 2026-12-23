@@ -1,5 +1,5 @@
 baseURL: "https://wjgtzyj.github.io/ai-lab-blog/"
-title: "坚哥的 AI 试验田"
+title: "数字实验田"
 theme: PaperMod
 
 locale: "zh-CN"
@@ -15,9 +15,9 @@ pagination:
 
 params:
   env: production
-  title: "坚哥的 AI 试验田"
-  description: "一个 50+ 上班族的 AI Agent 折腾笔记"
-  keywords: ["AI Agent", "Dify", "Open WebUI", "极空间", "NAS", "OpenList", "折腾笔记"]
+  title: "数字实验田"
+  description: "坚哥的 AI 与数字生活折腾笔记"
+  keywords: ["AI Agent", "Dify", "Open WebUI", "极空间", "NAS", "OpenList", "数字实验田", "折腾笔记"]
   author: "坚哥"
   DateFormat: "2006-01-02"
   defaultTheme: auto
@@ -39,12 +39,25 @@ params:
     favicon: "favicon.svg"
     favicon16x16: "favicon.svg"
     favicon32x32: "favicon.svg"
+    apple_touch_icon: "apple-touch-icon.png"
+    theme_color: "#2f8f5b"
+  label:
+    icon: "images/logo.svg"
+    iconHeight: 30
+  footer:
+    hideCopyright: false
+    # 拿到备案号后填在这里，例如 "晋ICP备xxxxxxxx号-1"
+    icp: ""
+    icpLink: "https://beian.miit.gov.cn/"
+  sidebar:
+    about: "一个 50+ 上班族的 AI Agent 与数字生活折腾笔记。"
+    motto: "一分耕耘，一分收获。"
   homeInfoParams:
     Title: "Hi，我是坚哥 👋"
     Content: |
       一个 50+ 的普通上班族，业余喜欢琢磨 AI Agent、本地大模型和家庭服务器。
 
-      这里是我的「AI 试验田」，记录折腾过程、踩过的坑和一点小成果。
+      这里是我的一块「**数字实验田**」——一边种下绿色的好奇，一边记录折腾的过程、踩过的坑和一点小成果。
   socialIcons:
     - name: github
       title: GitHub

@@ -1,0 +1,10 @@
+<div class="field-footer-tag">🌾 在数字田野里，慢慢种，慢慢收</div>
+{{- if or site.Params.footer.icp hugo.IsDevelopment }}
+<div class="icp-footer">
+  {{- with site.Params.footer.icp }}
+  <a href="{{ site.Params.footer.icpLink | default "https://beian.miit.gov.cn/" }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>
+  {{- else }}
+  <span class="icp-placeholder">ICP 备案号：待填写</span>
+  {{- end }}
+</div>
+{{- end }}
