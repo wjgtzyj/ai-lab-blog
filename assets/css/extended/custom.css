@@ -134,12 +134,24 @@ body {
     opacity: 0.95;
 }
 
-/* 文章卡片轻微圆角与边框 */
+/* 文章卡片轻微圆角与边框，首页简介铺上淡雅的绿色稻田水彩背景 */
 .first-entry,
 .post-entry {
     border: 1px solid var(--border);
     border-radius: 14px;
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.post-entry {
+    background-image:
+        linear-gradient(100deg,
+            color-mix(in srgb, var(--entry) 94%, transparent) 0%,
+            color-mix(in srgb, var(--entry) 86%, transparent) 58%,
+            color-mix(in srgb, var(--entry) 58%, transparent) 100%),
+        var(--field-card-bg);
+    background-size: cover;
+    background-position: center 68%;
+    background-repeat: no-repeat;
 }
 
 .post-entry:hover {

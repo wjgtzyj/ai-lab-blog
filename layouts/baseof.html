@@ -14,6 +14,9 @@
 
 <head>
     {{- partial "head.html" . }}
+    {{- with resources.Get "images/field-card-bg.jpg" }}
+    <style>:root { --field-card-bg: url("{{ .RelPermalink }}"); }</style>
+    {{- end }}
 </head>
 
 {{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
