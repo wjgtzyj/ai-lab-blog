@@ -1,11 +1,7 @@
 /* ===== 侧边栏搜索：一个搜索框，站内 + 全网 ===== */
 
 .side-search {
-    padding: 14px 14px 12px;
-}
-
-.side-search .side-title {
-    margin-bottom: 8px;
+    padding: 12px 14px;
 }
 
 .side-search-box {
@@ -14,18 +10,9 @@
     align-items: center;
 }
 
-.side-search-icon {
-    position: absolute;
-    left: 10px;
-    font-size: 13px;
-    line-height: 1;
-    opacity: 0.7;
-    pointer-events: none;
-}
-
 .side-search-input {
     width: 100%;
-    padding: 8px 28px 8px 30px;
+    padding: 8px 28px 8px 12px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--code-bg);
