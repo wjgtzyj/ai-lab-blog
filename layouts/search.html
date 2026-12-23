@@ -1,0 +1,89 @@
+{{- define "main" }}
+
+<header class="page-header">
+    <h1>搜索</h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . }}</div>
+    {{- end }}
+</header>
+
+<div class="search-shell">
+    <section class="search-card">
+        <div class="search-card-head">
+            <h2>🌱 站内搜索</h2>
+            <span class="search-hint">输入关键词，实时搜索本站文章</span>
+        </div>
+        <div id="searchbox" class="searchbox">
+            <input id="searchInput" disabled
+                placeholder="{{ .Params.placeholder | default "搜一搜：Dify、OpenList、NAS……" }}"
+                aria-label="站内搜索" type="search" autocomplete="off" maxlength="64">
+            <ul id="searchResults" class="searchResults" aria-label="搜索结果"></ul>
+        </div>
+    </section>
+
+    <section class="search-card">
+        <div class="search-card-head">
+            <h2>🌐 全网搜索</h2>
+            <span class="search-hint">选一个搜索引擎，点“去搜索”会在新标签页打开</span>
+        </div>
+        <form id="webSearchForm" class="web-search-form" action="https://www.bing.com/search" method="get" target="_blank">
+            <div class="web-search-row">
+                <input id="webSearchInput" type="search" name="q" placeholder="输入想搜的内容……"
+                    autocomplete="off" aria-label="全网搜索关键词" required>
+                <button type="submit">去搜索</button>
+            </div>
+            <div class="web-engine-pills" role="radiogroup" aria-label="选择搜索引擎">
+                <label class="engine-pill">
+                    <input type="radio" name="engine" value="bing" checked>
+                    <span>Bing</span>
+                </label>
+                <label class="engine-pill">
+                    <input type="radio" name="engine" value="baidu">
+                    <span>百度</span>
+                </label>
+                <label class="engine-pill">
+                    <input type="radio" name="engine" value="google">
+                    <span>Google</span>
+                </label>
+            </div>
+        </form>
+    </section>
+</div>
+
+<script>
+(function () {
+    var form = document.getElementById('webSearchForm');
+    if (!form) return;
+    var engines = {
+        bing: 'https://www.bing.com/search?q=',
+        baidu: 'https://www.baidu.com/s?wd=',
+        google: 'https://www.google.com/search?q='
+    };
+    var pills = document.querySelectorAll('.engine-pill');
+
+    pills.forEach(function (pill) {
+        var radio = pill.querySelector('input');
+        pill.classList.toggle('active', radio.checked);
+        radio.addEventListener('change', function () {
+            pills.forEach(function (p) { p.classList.remove('active'); });
+            pill.classList.add('active');
+        });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('webSearchInput');
+        var q = input.value.trim();
+        if (!q) {
+            input.focus();
+            return;
+        }
+        var checked = form.querySelector('input[name="engine"]:checked');
+        var engine = checked ? checked.value : 'bing';
+        var url = (engines[engine] || engines.bing) + encodeURIComponent(q);
+        window.open(url, '_blank', 'noopener');
+    });
+})();
+</script>
+
+{{- end }}

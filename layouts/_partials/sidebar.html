@@ -20,6 +20,7 @@
       <li><a href="{{ "/posts/" | relURL }}" class="{{ if or (eq .Section "posts") (eq $current ("/posts/" | relURL)) }}active{{ end }}">实验日志</a></li>
       <li><a href="{{ "/archives/" | relURL }}" class="{{ if eq $current ("/archives/" | relURL) }}active{{ end }}">归档</a></li>
       <li><a href="{{ "/tags/" | relURL }}" class="{{ if eq .Kind "taxonomy" }}active{{ end }}">标签</a></li>
+      <li><a href="{{ "/search/" | relURL }}" class="{{ if eq .Layout "search" }}active{{ end }}">搜索</a></li>
       <li><a href="{{ "/about/" | relURL }}" class="{{ if eq $current ("/about/" | relURL) }}active{{ end }}">关于我</a></li>
       <li><a href="https://github.com/wjgtzyj" target="_blank" rel="noopener">GitHub ↗</a></li>
     </ul>
