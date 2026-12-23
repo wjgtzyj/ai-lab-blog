@@ -14,7 +14,7 @@
   </section>
 
   <nav class="side-card side-nav" aria-label="站内导航">
-    <h3 class="side-title">🌱 实验田导航</h3>
+    <h3 class="side-title">🌱 试验田导航</h3>
     <ul>
       <li><a href="{{ site.Home.RelPermalink }}" class="{{ if .IsHome }}active{{ end }}">首页</a></li>
       <li><a href="{{ "/posts/" | relURL }}" class="{{ if or (eq .Section "posts") (eq $current ("/posts/" | relURL)) }}active{{ end }}">实验日志</a></li>
