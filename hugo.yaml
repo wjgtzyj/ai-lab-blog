@@ -52,8 +52,8 @@ params:
     iconHeight: 30
   footer:
     hideCopyright: false
-    # 拿到备案号后填在这里，例如 "晋ICP备xxxxxxxx号-1"
-    icp: ""
+    # 网站 ICP 备案号（显示在页脚，链接到工信部备案查询）
+    icp: "晋ICP备2026002830号"
     icpLink: "https://beian.miit.gov.cn/"
   sidebar:
     about: "一个 50+ 上班族的 AI Agent 与数字生活折腾笔记。"
