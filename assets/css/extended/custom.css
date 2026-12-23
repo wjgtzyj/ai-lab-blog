@@ -439,10 +439,11 @@ body > .field-footer-tag {
     border-radius: 5px;
 }
 
-/* 响应式：平板和手机把右侧栏的搜索框移到正文上方，其余栏内容收起 */
+/* 响应式：电脑窄屏/竖屏保留两栏并收窄侧栏；手机才切成搜索框在上方 */
 @media screen and (max-width: 1100px) {
     :root {
-        --sidebar-width: 240px;
+        --sidebar-width: 220px;
+        --gap: 20px;
     }
 
     .field-hero-overlay h2 {
@@ -454,13 +455,109 @@ body > .field-footer-tag {
     }
 }
 
-@media screen and (max-width: 960px) {
+/* 竖屏或分屏的电脑/平板：不藏右侧栏，正文和侧栏一起变窄 */
+@media screen and (max-width: 960px) and (min-width: 701px) {
+    :root {
+        --sidebar-width: 200px;
+        --gap: 16px;
+    }
+
+    .site-layout {
+        gap: 14px;
+        padding: 14px 14px 0;
+    }
+
+    .sidebar {
+        top: calc(var(--header-height) + 12px);
+        gap: 10px;
+        max-height: calc(100vh - var(--header-height) - 24px);
+        padding-right: 0;
+    }
+
+    .side-card {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .side-avatar {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 8px;
+    }
+
+    .side-brand {
+        font-size: 17px;
+    }
+
+    .side-about {
+        font-size: 12.5px;
+        line-height: 1.55;
+    }
+
+    .side-contact {
+        margin-top: 8px;
+        padding-top: 7px;
+        font-size: 11.5px;
+    }
+
+    .side-title {
+        margin-bottom: 8px;
+        font-size: 13px;
+    }
+
+    .side-nav a {
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+
+    .side-posts li a {
+        padding: 6px 0;
+    }
+
+    .side-post-title {
+        font-size: 12.5px;
+    }
+
+    .side-tag-cloud a {
+        padding: 3px 7px;
+        font-size: 11.5px;
+    }
+
+    .side-quote {
+        padding: 10px 12px;
+    }
+
+    .field-hero img {
+        height: 200px;
+    }
+
+    .field-hero-overlay {
+        padding: 18px 24px;
+    }
+
+    .field-hero-overlay h2 {
+        font-size: 22px;
+    }
+
+    .post-entry {
+        padding: 18px;
+    }
+
+    .footer {
+        max-width: calc(100% - 28px);
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+/* 手机：右侧栏只保留搜索框，移到正文上方 */
+@media screen and (max-width: 700px) {
     .site-layout {
         display: flex;
         flex-direction: column;
         gap: 14px;
         max-width: calc(var(--main-width) + var(--gap) * 2);
-        padding: var(--gap) var(--gap) 0;
+        padding: 14px 14px 0;
     }
 
     .site-layout .main {
