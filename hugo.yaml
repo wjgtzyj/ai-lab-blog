@@ -70,6 +70,12 @@ params:
       - title: "田野清晨"
         artist: "AI 原创轻音乐"
         src: "music/field-morning.m4a"
+      - title: "稻田微风"
+        artist: "AI 原创轻音乐"
+        src: "music/field-breeze.m4a"
+      - title: "稻田黄昏"
+        artist: "AI 原创轻音乐"
+        src: "music/field-dusk.m4a"
   contact:
     email: "lckrzyj@gmail.com"
   comments: true

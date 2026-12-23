@@ -101,7 +101,8 @@
     .bgm-player {
         left: 10px;
         bottom: 10px;
-        max-width: 215px;
+        gap: 8px;
+        max-width: calc(100vw - 20px);
         padding: 6px 10px 6px 6px;
     }
 
@@ -111,8 +112,17 @@
         font-size: 14px;
     }
 
+    .bgm-info {
+        flex: 1;
+    }
+
     .bgm-title,
     .bgm-artist {
-        max-width: 105px;
+        max-width: 100%;
+    }
+
+    .bgm-next {
+        padding: 6px;
+        font-size: 15px;
     }
 }
