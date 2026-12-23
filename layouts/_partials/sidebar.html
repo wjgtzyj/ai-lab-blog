@@ -17,6 +17,23 @@
     {{- end }}
   </section>
 
+  <section class="side-card side-search" id="side-search" data-index="{{ "index.json" | relURL }}" aria-label="站内搜索">
+    <h3 class="side-title">🔍 搜一搜</h3>
+    <div class="side-search-box">
+      <span class="side-search-icon" aria-hidden="true">🔍</span>
+      <input id="sideSearchInput" class="side-search-input" type="search" placeholder="搜站内文章，按回车搜全网" aria-label="搜索站内文章，按回车搜全网" autocomplete="off" maxlength="64">
+      <button type="button" id="sideSearchClear" class="side-search-clear" aria-label="清空搜索" hidden>×</button>
+    </div>
+    <ul id="sideSearchResults" class="side-search-results" aria-label="站内搜索结果" hidden></ul>
+    <div class="side-search-web">
+      <span class="side-search-web-label">全网：</span>
+      <a class="side-web-btn" data-engine="bing" href="#" target="_blank" rel="noopener noreferrer">Bing</a>
+      <a class="side-web-btn" data-engine="baidu" href="#" target="_blank" rel="noopener noreferrer">百度</a>
+      <a class="side-web-btn" data-engine="google" href="#" target="_blank" rel="noopener noreferrer">Google</a>
+    </div>
+    <p id="sideSearchHint" class="side-search-hint">输入关键词，站内结果直接显示在这里</p>
+  </section>
+
   <nav class="side-card side-nav" aria-label="站内导航">
     <h3 class="side-title">🌱 试验田导航</h3>
     <ul>
@@ -24,7 +41,6 @@
       <li><a href="{{ "/posts/" | relURL }}" class="{{ if or (eq .Section "posts") (eq $current ("/posts/" | relURL)) }}active{{ end }}">试验日志</a></li>
       <li><a href="{{ "/archives/" | relURL }}" class="{{ if eq $current ("/archives/" | relURL) }}active{{ end }}">归档</a></li>
       <li><a href="{{ "/tags/" | relURL }}" class="{{ if eq .Kind "taxonomy" }}active{{ end }}">标签</a></li>
-      <li><a href="{{ "/search/" | relURL }}" class="{{ if eq .Layout "search" }}active{{ end }}">搜索</a></li>
       <li><a href="{{ "/about/" | relURL }}" class="{{ if eq $current ("/about/" | relURL) }}active{{ end }}">关于我</a></li>
       <li><a href="https://github.com/wjgtzyj" target="_blank" rel="noopener">GitHub ↗</a></li>
     </ul>

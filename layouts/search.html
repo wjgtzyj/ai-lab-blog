@@ -1,98 +1,11 @@
 {{- define "main" }}
 
-<header class="page-header">
-    <h1>搜索</h1>
-    {{- with .Description }}
-    <div class="post-description">{{ . }}</div>
-    {{- end }}
-</header>
-
-<div class="search-shell">
-    <section class="search-card">
-        <div id="searchbox" class="searchbox unified-search">
-            <div class="search-input-wrap">
-                <span class="search-input-icon" aria-hidden="true">🔍</span>
-                <input id="searchInput" disabled
-                    placeholder="{{ .Params.placeholder | default "输入关键词：自动搜站内，按回车搜全网" }}"
-                    aria-label="搜索：站内搜索与全网搜索" type="search" autocomplete="off" maxlength="64">
-            </div>
-
-            <div class="search-net-row">
-                <span class="search-net-label">🌐 全网搜索：</span>
-                <a class="net-btn" id="webBing" href="#" target="_blank" rel="noopener noreferrer">Bing ↗</a>
-                <a class="net-btn" id="webBaidu" href="#" target="_blank" rel="noopener noreferrer">百度 ↗</a>
-                <a class="net-btn" id="webGoogle" href="#" target="_blank" rel="noopener noreferrer">Google ↗</a>
-                <span class="search-hint">输入后站内结果实时显示；按回车或点引擎按钮搜全网</span>
-            </div>
-
-            <ul id="searchResults" class="searchResults" aria-label="站内搜索结果"></ul>
-        </div>
-    </section>
+<div class="post-content">
+    <p>搜索框已经搬到首页右侧栏，正在带你回首页…</p>
+    <p><a href="{{ site.Home.RelPermalink }}#side-search">点这里回到首页搜索</a></p>
 </div>
-
 <script>
-(function () {
-    var input = document.getElementById('searchInput');
-    if (!input) return;
-
-    var engines = {
-        bing: {
-            base: 'https://www.bing.com/search?q=',
-            el: document.getElementById('webBing')
-        },
-        baidu: {
-            base: 'https://www.baidu.com/s?wd=',
-            el: document.getElementById('webBaidu')
-        },
-        google: {
-            base: 'https://www.google.com/search?q=',
-            el: document.getElementById('webGoogle')
-        }
-    };
-
-    var getQuery = function () {
-        return input.value.trim();
-    };
-
-    var refreshWebLinks = function () {
-        var q = getQuery();
-        Object.keys(engines).forEach(function (key) {
-            var item = engines[key];
-            if (!item.el) return;
-            if (q) {
-                item.el.href = item.base + encodeURIComponent(q);
-                item.el.classList.add('ready');
-                item.el.removeAttribute('aria-disabled');
-            } else {
-                item.el.href = '#';
-                item.el.classList.remove('ready');
-                item.el.setAttribute('aria-disabled', 'true');
-            }
-        });
-    };
-
-    input.addEventListener('input', refreshWebLinks);
-
-    input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && getQuery()) {
-            e.preventDefault();
-            window.open(engines.bing.base + encodeURIComponent(getQuery()), '_blank', 'noopener');
-        }
-    });
-
-    Object.keys(engines).forEach(function (key) {
-        var item = engines[key];
-        if (!item.el) return;
-        item.el.addEventListener('click', function (e) {
-            if (!getQuery()) {
-                e.preventDefault();
-                input.focus();
-            }
-        });
-    });
-
-    refreshWebLinks();
-})();
+    location.replace({{ site.Home.RelPermalink | jsonify }} + "#side-search");
 </script>
 
 {{- end }}
