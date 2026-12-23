@@ -28,7 +28,7 @@
 (function () {
   var tracks = [
   {{- range . }}
-    { title: {{ .title | jsonify }}, artist: {{ .artist | default "" | jsonify }}, src: {{ .src | relURL | jsonify }} },
+    { title: {{ .title | jsonify | safeJS }}, artist: {{ .artist | default "" | jsonify | safeJS }}, src: {{ .src | relURL | jsonify | safeJS }} },
   {{- end }}
   ];
   var player = document.getElementById('bgmPlayer');
