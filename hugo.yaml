@@ -63,6 +63,13 @@ params:
     limit: 20
     fuzzy: true
     contentlength: 8000
+  music:
+    enable: true
+    volume: 0.35
+    tracks:
+      - title: "田野清晨"
+        artist: "AI 原创轻音乐"
+        src: "music/field-morning.m4a"
   homeInfoParams:
     Title: "Hi，我是坚哥 👋"
     Content: |
