@@ -110,22 +110,18 @@ params:
 
 menu:
   main:
-    - identifier: posts
-      name: 试验日志
-      url: /posts/
-      weight: 10
     - identifier: archives
       name: 归档
       url: /archives/
-      weight: 20
+      weight: 10
     - identifier: tags
       name: 标签
       url: /tags/
-      weight: 30
+      weight: 20
     - identifier: about
       name: 关于
       url: /about/
-      weight: 40
+      weight: 30
 
 markup:
   goldmark:

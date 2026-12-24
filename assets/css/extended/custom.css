@@ -299,30 +299,6 @@ body {
     font-weight: 600;
 }
 
-/* 试验日志下面的五个长期栏目 */
-.side-nav .side-subnav {
-    margin: 2px 0 4px 14px;
-    padding-left: 8px;
-    border-left: 1px dashed var(--border);
-    gap: 1px;
-}
-
-.side-nav .side-subnav a {
-    padding: 4px 8px;
-    font-size: 13px;
-    color: var(--secondary);
-}
-
-.side-nav .side-subnav a::after {
-    display: none;
-}
-
-.side-nav .side-subnav a:hover,
-.side-nav .side-subnav a.active {
-    color: var(--accent);
-    background: var(--accent-soft);
-}
-
 .side-posts li a {
     display: block;
     padding: 7px 0;
