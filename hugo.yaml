@@ -56,7 +56,7 @@ params:
     icp: "晋ICP备2026002830号"
     icpLink: "https://beian.miit.gov.cn/"
   sidebar:
-    about: "一个 50+ 上班族的 AI Agent 与数字生活折腾笔记。"
+    about: "一个50多岁的普通上班族，用大白话记录学习AI、管理家庭数字资产、搭建个人数字生活体系。"
     motto: "一分耕耘，一分收获。"
   search:
     fields: ["title", "tags", "content", "summary"]
