@@ -152,6 +152,44 @@
     load(url, true);
   });
 
+  // PJAX 替换正文后，主题原本绑在旧页面目录链接上的锚点跳转监听会失效；
+  // 这里用事件委托统一处理目录等站内 # 锚点（首次加载时主题已处理则跳过）。
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    if (link.target && link.target !== '_self') return;
+    if (link.hasAttribute('download')) return;
+    var href = link.getAttribute('href');
+    if (!href || href.charAt(0) !== '#' || href.length < 2) return;
+
+    var id = href.slice(1);
+    var decoded;
+    try {
+      decoded = decodeURIComponent(id);
+    } catch (err) {
+      decoded = id;
+    }
+    var target = document.getElementById(decoded);
+    if (!target) return;
+
+    e.preventDefault();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      target.scrollIntoView();
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+    if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) {
+      target.setAttribute('tabindex', '-1');
+    }
+    target.focus({ preventScroll: true });
+    if (decoded === 'top') {
+      history.replaceState(null, null, ' ');
+    } else {
+      history.pushState(null, null, '#' + id);
+    }
+  });
+
   window.addEventListener('popstate', function () {
     load(new URL(location.href), false);
   });

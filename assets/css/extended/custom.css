@@ -33,6 +33,11 @@ body {
     background-color: var(--theme);
 }
 
+html {
+    /* 目录/锚点跳转时给吸顶导航留出高度，避免标题被挡住 */
+    scroll-padding-top: 80px;
+}
+
 /* 顶部导航 */
 .header {
     position: sticky;
