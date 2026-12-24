@@ -65,11 +65,19 @@
   </section>
 
   {{- with site.Taxonomies.tags }}
+  {{- $tags := .ByCount }}
   <section class="side-card side-tags">
-    <h3 class="side-title">🏷️ 标签</h3>
-    <div class="side-tag-cloud">
-      {{- range first 12 .ByCount }}
-      <a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<sup>{{ .Count }}</sup></a>
+    <div class="side-tags-head">
+      <h3 class="side-title">🏷️ 标签</h3>
+      {{- if gt (len $tags) 8 }}
+      <button type="button" class="side-tags-toggle" aria-expanded="false" aria-controls="sideTagCloud" data-collapsed-text="展开全部" data-expanded-text="收起">
+        <span class="side-tags-toggle-text">展开全部</span><span class="side-tags-count">{{ len $tags }}</span>
+      </button>
+      {{- end }}
+    </div>
+    <div class="side-tag-cloud" id="sideTagCloud">
+      {{- range $i, $tag := $tags }}
+      <a href="{{ .Page.RelPermalink }}"{{ if ge $i 8 }} class="side-tag-extra"{{ end }}>#{{ .Page.LinkTitle }}<sup>{{ .Count }}</sup></a>
       {{- end }}
     </div>
   </section>

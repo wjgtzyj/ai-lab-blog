@@ -335,10 +335,67 @@ html {
     color: var(--secondary);
 }
 
+.side-tags-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.side-tags-head .side-title {
+    margin: 0;
+}
+
+.side-tags-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.side-tags-toggle:hover,
+.side-tags-toggle:focus-visible {
+    color: var(--accent);
+    background: var(--accent-soft);
+    outline: none;
+}
+
+.side-tags-count {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.side-tags.is-expanded .side-tags-count {
+    display: none;
+}
+
+.side-tags:not(.is-expanded) .side-tag-extra {
+    display: none;
+}
+
 .side-tag-cloud {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+}
+
+/* 文章目录展开后如果标题很多，限制高度、内部滚动，避免把正文顶得太靠下 */
+.post-single details.toc .inner {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
 }
 
 .side-tag-cloud a {
