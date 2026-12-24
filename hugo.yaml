@@ -56,7 +56,7 @@ params:
     icp: "晋ICP备2026002830号"
     icpLink: "https://beian.miit.gov.cn/"
   sidebar:
-    about: "龙城耕夫，躬耕数字原野，打理个人试验田。"
+    about: "躬耕数字原野，打理个人试验田。"
     motto: "一分耕耘，一分收获。"
   search:
     fields: ["title", "tags", "content", "summary"]
