@@ -22,9 +22,9 @@ outputs:
 params:
   env: production
   title: "数字试验田"
-  description: "坚哥的 AI 与数字生活折腾笔记"
+  description: "耕夫的 AI 与数字生活折腾笔记"
   keywords: ["AI Agent", "Dify", "Open WebUI", "极空间", "NAS", "OpenList", "数字试验田", "折腾笔记"]
-  author: "坚哥"
+  author: "耕夫"
   DateFormat: "2006-01-02"
   defaultTheme: auto
   disableThemeToggle: false
