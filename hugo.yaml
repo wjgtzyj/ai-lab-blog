@@ -79,16 +79,21 @@ params:
   contact:
     email: "lckrzyj@gmail.com"
   comments: true
-  giscus:
-    repo: "wjgtzyj/ai-lab-blog"
-    repoId: "R_kgDOWfJTgQ"
-    category: "Announcements"
-    categoryId: "DIC_kwDOWfJTgc4DONBh"
-    mapping: "pathname"
-    strict: "0"
-    reactionsEnabled: "1"
-    inputPosition: "top"
-    lang: "zh-CN"
+  # 2026-12-24 起评论区改用自建 Artalk（匿名留言，不用 GitHub 登录）。
+  # 原 Giscus 配置留底：想换回去就取消下面注释，并恢复 layouts/_partials/comments-giscus.html.bak。
+  # giscus:
+  #   repo: "wjgtzyj/ai-lab-blog"
+  #   repoId: "R_kgDOWfJTgQ"
+  #   category: "Announcements"
+  #   categoryId: "DIC_kwDOWfJTgc4DONBh"
+  #   mapping: "pathname"
+  #   strict: "0"
+  #   reactionsEnabled: "1"
+  #   inputPosition: "top"
+  #   lang: "zh-CN"
+  artalk:
+    server: "https://comments.lckrzyj.top"
+    site: "数字试验田"
   homeInfoParams:
     Title: "Hi，我是耕夫 👋"
     Content: |

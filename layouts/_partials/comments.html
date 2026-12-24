@@ -1,46 +1,30 @@
-{{- with site.Params.giscus }}
-{{- if and .repo .repoId .categoryId }}
-<section class="comments-section" aria-label="评论区">
+{{- with site.Params.artalk }}
+{{- if .server }}
+<section class="comments-section" aria-label="留言区">
   <div class="comments-head">
-    <h2>🍃 评论与交流</h2>
-    <p class="comments-note">评论区基于 GitHub Discussions，登录 GitHub 账号就可以留言交流。</p>
+    <h2>🍃 留言区</h2>
+    <p class="comments-note">填个昵称就能留言，不用注册账号；留言审核后显示。</p>
   </div>
-  <div class="giscus"></div>
+  <div id="artalk"></div>
 </section>
+<link rel="stylesheet" href="{{ .server }}/dist/Artalk.css">
+<script src="{{ .server }}/dist/Artalk.js"></script>
 <script>
 (function () {
-  var giscus = {{ dict "repo" .repo "repoId" .repoId "category" .category "categoryId" .categoryId "mapping" (.mapping | default "pathname") "strict" (.strict | default "0") "reactionsEnabled" (.reactionsEnabled | default "1") "inputPosition" (.inputPosition | default "top") "lang" (.lang | default "zh-CN") | jsonify | safeJS }};
-  var container = document.querySelector('.giscus');
-  if (!container) return;
-
-  function giscusTheme() {
-    return document.documentElement.dataset.theme === 'dark' ? 'dark_dimmed' : 'light';
-  }
-
-  var script = document.createElement('script');
-  script.src = 'https://giscus.app/client.js';
-  script.async = true;
-  script.crossOrigin = 'anonymous';
-  script.setAttribute('data-repo', giscus.repo);
-  script.setAttribute('data-repo-id', giscus.repoId);
-  script.setAttribute('data-category', giscus.category);
-  script.setAttribute('data-category-id', giscus.categoryId);
-  script.setAttribute('data-mapping', giscus.mapping);
-  script.setAttribute('data-strict', giscus.strict);
-  script.setAttribute('data-reactions-enabled', giscus.reactionsEnabled);
-  script.setAttribute('data-emit-metadata', '0');
-  script.setAttribute('data-input-position', giscus.inputPosition);
-  script.setAttribute('data-theme', giscusTheme());
-  script.setAttribute('data-lang', giscus.lang);
-  script.setAttribute('data-loading', 'lazy');
-  container.appendChild(script);
-
+  if (typeof Artalk === 'undefined') return;
+  var root = document.documentElement;
+  var artalk = Artalk.init({
+    el: '#artalk',
+    pageKey: {{ $.RelPermalink | jsonify | safeJS }},
+    pageTitle: {{ $.Title | jsonify | safeJS }},
+    server: {{ .server | jsonify | safeJS }},
+    site: {{ .site | jsonify | safeJS }},
+    preferRemoteConf: true,
+    darkMode: root.dataset.theme === 'dark'
+  });
   new MutationObserver(function () {
-    var frame = document.querySelector('iframe.giscus-frame');
-    if (frame && frame.contentWindow) {
-      frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, 'https://giscus.app');
-    }
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (artalk && artalk.setDarkMode) artalk.setDarkMode(root.dataset.theme === 'dark');
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 })();
 </script>
 {{- end }}

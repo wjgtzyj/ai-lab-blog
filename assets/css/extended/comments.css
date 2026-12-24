@@ -1,4 +1,4 @@
-/* ===== 文章评论区（Giscus） ===== */
+/* ===== 文章留言区（Artalk） ===== */
 
 .comments-section {
     margin-top: 34px;
@@ -22,7 +22,7 @@
     color: var(--secondary);
 }
 
-.giscus,
-.giscus-frame {
+.artalk {
     width: 100%;
+    --at-color-main: var(--primary);
 }
