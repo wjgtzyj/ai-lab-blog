@@ -45,5 +45,5 @@ jobs:
 
       - name: Rsync public/ to VPS
         run: |
-          rsync -az --delete -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes" \
+          rsync -azc --delete -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes" \
             public/ "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/blog/"
