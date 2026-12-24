@@ -134,7 +134,9 @@ html {
 
 .field-hero-overlay p {
     margin: 0;
+    max-width: 420px;
     font-size: 14px;
+    line-height: 1.7;
     letter-spacing: 0.5px;
     opacity: 0.95;
 }
