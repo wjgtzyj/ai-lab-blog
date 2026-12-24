@@ -1,0 +1,11 @@
+/* 栏目：文章元信息里的栏目链接 */
+.post-categories .post-category {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dashed currentColor;
+}
+
+.post-categories .post-category:hover {
+    color: var(--primary);
+    border-bottom-style: solid;
+}

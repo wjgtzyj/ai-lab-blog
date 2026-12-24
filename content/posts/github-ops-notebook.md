@@ -3,7 +3,7 @@ title: "折腾过的东西怎么记得住：我用 GitHub 仓库做家庭运维�
 date: 2026-12-24T00:30:00+08:00
 draft: false
 tags: ["Markdown", "GitHub", "知识管理", "折腾笔记"]
-categories: ["效率与记录"]
+categories: ["我的数字生活"]
 summary: "折腾时记得清清楚楚，一周后全忘。后来我用一个 GitHub 仓库 + Markdown，把所有改动都记成可查、可抄、可回滚的台账。"
 description: "分享我用 GitHub 仓库和 Markdown 记录家庭服务器运维、AI 实验的方法：每条记录写什么、怎么分类、有哪些好处。"
 ShowToc: true

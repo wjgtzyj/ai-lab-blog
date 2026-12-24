@@ -3,7 +3,7 @@ title: "用 Dify 搭第一个 AI 工作流：把重复的活儿交给它"
 date: 2026-12-22T10:00:00+08:00
 draft: false
 tags: ["AI Agent", "Dify", "工作流"]
-categories: ["AI 实验"]
+categories: ["坚哥学AI"]
 summary: "从手动复制粘贴到一键跑完：我的第一个 Dify 工作流长什么样、中间踩了哪些坑。"
 description: "记录我用 Dify 搭第一个 AI 工作流的过程：思路、节点拆法、踩坑和下一步计划。"
 ShowToc: true

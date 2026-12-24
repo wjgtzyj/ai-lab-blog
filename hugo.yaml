@@ -114,6 +114,10 @@ menu:
       name: 试验日志
       url: /posts/
       weight: 10
+    - identifier: categories
+      name: 栏目
+      url: /categories/
+      weight: 15
     - identifier: archives
       name: 归档
       url: /archives/
