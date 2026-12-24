@@ -1,20 +1,30 @@
 {{- if (.Param "ShowBreadCrumbs") -}}
 <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
-    {{- $ancestors := .Ancestors.Reverse -}}
-    {{- $shown := 0 -}}
-    {{- range $i, $bc := $ancestors }}
-        {{- if ne $bc.Kind "section" }}
-            {{- if eq $shown 0 }}
-                <a href="{{ $bc.RelPermalink }}">{{ i18n "home" | default "Home" }}</a>
-            {{- else }}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-                <a href="{{ $bc.RelPermalink }}">{{ $bc.Title }}</a>
-            {{- end }}
-            {{- $shown = add $shown 1 }}
+    {{- $crumbs := slice -}}
+    {{- $crumbs = $crumbs | append (dict "url" .Site.Home.RelPermalink "title" (i18n "home" | default "Home")) -}}
+    {{- range .Ancestors.Reverse -}}
+        {{- if and (ne .Kind "section") (not .IsHome) -}}
+            {{- if not (and (eq .Kind "taxonomy") (eq .Section "categories")) -}}
+                {{- $crumbs = $crumbs | append (dict "url" .RelPermalink "title" .Title) -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if and (eq .Kind "term") (eq .Section "categories") -}}
+        {{- $crumbs = $crumbs | append (dict "url" .RelPermalink "title" .Title) -}}
+    {{- end -}}
+    {{- if and (eq .Kind "page") (eq .Section "posts") -}}
+        {{- range .GetTerms "categories" -}}
+            {{- $crumbs = $crumbs | append (dict "url" .RelPermalink "title" .Title) -}}
+        {{- end -}}
+    {{- end -}}
+    {{- range $i, $c := $crumbs -}}
+        {{- if gt $i 0 }}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+            <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
         {{- end }}
+        <a href="{{ $c.url }}">{{ $c.title }}</a>
     {{- end }}
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
