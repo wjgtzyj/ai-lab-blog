@@ -2,6 +2,12 @@
 {{- $avatarURL := "" }}
 {{- with $avatar }}{{ $avatarURL = (.Resize "240x240").RelPermalink }}{{ end }}
 {{- $current := .RelPermalink }}
+{{- $activeCats := slice }}
+{{- if and (eq .Kind "page") (eq .Section "posts") }}
+  {{- range .GetTerms "categories" }}
+    {{- $activeCats = $activeCats | append .RelPermalink }}
+  {{- end }}
+{{- end }}
 <aside class="sidebar" aria-label="侧边栏">
   <section class="side-card side-profile">
     {{- with $avatarURL }}
@@ -36,10 +42,10 @@
     <ul>
       <li><a href="{{ site.Home.RelPermalink }}" class="{{ if .IsHome }}active{{ end }}">首页</a></li>
       {{- range (where (where site.Pages "Kind" "term") "Section" "categories").ByWeight }}
-      <li><a href="{{ .RelPermalink }}" class="{{ if eq $current .RelPermalink }}active{{ end }}">{{ .LinkTitle }}</a></li>
+      <li><a href="{{ .RelPermalink }}" class="{{ if or (eq $current .RelPermalink) (in $activeCats .RelPermalink) }}active{{ end }}">{{ .LinkTitle }}</a></li>
       {{- end }}
       <li><a href="{{ "/archives/" | relURL }}" class="{{ if eq $current ("/archives/" | relURL) }}active{{ end }}">归档</a></li>
-      <li><a href="{{ "/tags/" | relURL }}" class="{{ if eq .Kind "taxonomy" }}active{{ end }}">标签</a></li>
+      <li><a href="{{ "/tags/" | relURL }}" class="{{ if or (eq .Kind "taxonomy") (eq .Section "tags") }}active{{ end }}">标签</a></li>
       <li><a href="{{ "/about/" | relURL }}" class="{{ if eq $current ("/about/" | relURL) }}active{{ end }}">关于我</a></li>
     </ul>
   </nav>
