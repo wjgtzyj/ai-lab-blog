@@ -56,7 +56,7 @@ params:
     icp: "晋ICP备2026002830号"
     icpLink: "https://beian.miit.gov.cn/"
   sidebar:
-    about: "一个50多岁的普通上班族，用大白话记录学习AI、管理家庭数字资产、搭建个人数字生活体系。"
+    about: "龙城耕夫，躬耕数字原野，打理个人试验田。"
     motto: "一分耕耘，一分收获。"
   search:
     fields: ["title", "tags", "content", "summary"]
@@ -90,9 +90,9 @@ params:
     inputPosition: "top"
     lang: "zh-CN"
   homeInfoParams:
-    Title: "Hi，我是坚哥 👋"
+    Title: "Hi，我是耕夫 👋"
     Content: |
-      一个50多岁的普通上班族，用大白话记录自己如何学习AI、管理家庭数字资产、搭建个人数字生活体系。
+      一个中年普通上班族，用大白话记录自己如何学习AI、管理家庭数字资产、搭建个人数字生活体系。
 
       这里是我的一块「**数字试验田**」——一边种下绿色的好奇，一边记录折腾的过程、踩过的坑和一点小成果。
   socialIcons:
