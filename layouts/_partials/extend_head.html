@@ -1,0 +1,22 @@
+{{- /* 百度搜索资源平台 HTML 标签验证（hugo.yaml → params.baiduSiteVerification） */ -}}
+{{- with site.Params.baiduSiteVerification }}
+<meta name="baidu-site-verification" content="{{ . }}">
+{{- end }}
+
+{{- /* 百度统计（hugo.yaml → params.baiduAnalyticsId）；PJAX 切页时补一次 pageview */ -}}
+{{- with site.Params.baiduAnalyticsId }}
+<script>
+var _hmt = _hmt || [];
+(function () {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?{{ . | safeJS }}";
+  hm.async = true;
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+document.addEventListener("pjax:loaded", function () {
+  window._hmt = window._hmt || [];
+  window._hmt.push(["_trackPageview", location.pathname + location.search]);
+});
+</script>
+{{- end }}
