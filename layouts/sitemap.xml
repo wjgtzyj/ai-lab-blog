@@ -1,10 +1,11 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-{{- /* 站点自定义网站地图：在 Hugo 默认规则基础上，不收录「标签详情页」。
-       标签页大多只有一两篇文章，内容太薄，收录进去反而拖累整站；
+{{- /* 站点自定义网站地图：在 Hugo 默认规则基础上，标签相关的页面一律不收录。
+       - 标签详情页（/tags/xxx/）大多只有一两篇文章，内容太薄；
+       - /tags/ 列表页现在站内已无入口，同样没有收录价值。
        这些页面同时在 head 里加了 noindex。栏目页、文章页照常收录。 */ -}}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Pages }}
-  {{- if not (and (eq .Kind "term") (eq .Section "tags")) }}
+  {{- if not (and (in (slice "term" "taxonomy") .Kind) (eq .Section "tags")) }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}
