@@ -1010,3 +1010,7 @@ body > .field-footer-tag {
         padding-right: 14px;
     }
 }
+/* 留言框：隐藏「网址」输入框（访客只需要昵称和邮箱，网址栏用不上还占地方） */
+#artalk .atk-header .atk-link {
+    display: none;
+}
