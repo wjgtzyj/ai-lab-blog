@@ -25,6 +25,8 @@ params:
   baiduAnalyticsId: "5848599f5e35233e6207e45355604b4c"
   # 百度搜索资源平台：HTML 标签验证 content 里的值（codeva- 开头）
   baiduSiteVerification: "codeva-q2CqzwZsXH"
+  # Google Search Console：HTML 标记验证 content 里的值
+  googleSiteVerification: "FYUz8X0RhPg61LmRfTHJDeWzTw_OKoWen41cxRt9QSg"
   title: "数字试验田"
   description: "耕夫的 AI 与数字生活折腾笔记"
   keywords: ["AI Agent", "Dify", "Open WebUI", "极空间", "NAS", "OpenList", "数字试验田", "折腾笔记"]

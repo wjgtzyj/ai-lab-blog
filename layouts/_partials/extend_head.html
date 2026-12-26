@@ -1,3 +1,8 @@
+{{- /* Google Search Console 所有权验证（hugo.yaml → params.googleSiteVerification） */ -}}
+{{- with site.Params.googleSiteVerification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+
 {{- /* 百度搜索资源平台 HTML 标签验证（hugo.yaml → params.baiduSiteVerification） */ -}}
 {{- with site.Params.baiduSiteVerification }}
 <meta name="baidu-site-verification" content="{{ . }}">
