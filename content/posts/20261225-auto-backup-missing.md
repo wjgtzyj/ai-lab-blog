@@ -10,6 +10,8 @@ ShowToc: true
 TocOpen: false
 ---
 
+![20261225_auto-backup-missing_cover](/images/posts/20261225-auto-backup-missing/20261225_auto-backup-missing_cover.jpg)
+
 ## 1. 为什么想做这件事
 
 2026 年 12 月，我按 V8.0 方案把自己手机、电脑和 NAS 上的数字生活重新整理了一遍。里面有几样东西是我最怕丢的：多年积累的知识库笔记、密码库，还有服务器上的配置和存档。
@@ -103,6 +105,8 @@ NAS 在 12 月 21 日下午升级了一次系统。升级以后，12 月 22 日�
 * 两个每周任务：要等 12 月 27 日自动触发，12 月 28 日核对结果。
 
 * 恢复验证：12 月 22 日的版本恢复测试 4 项全部通过。
+
+![20261225_auto-backup-missing_01](/images/posts/20261225-auto-backup-missing/20261225_auto-backup-missing_01.jpg)
 
 我的结论很简单：**"设置过" 不等于 "在运行"。** 要看到新生成的文件、日志里的成功记录、正确的退出码，才能说备份是有效的。
 

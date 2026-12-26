@@ -10,6 +10,8 @@ ShowToc: true
 TocOpen: false
 ---
 
+![20261225_ai-tools-subtraction_cover](/images/posts/20261225-ai-tools-subtraction/20261225_ai-tools-subtraction_cover.jpg)
+
 ## 1. 为什么想做这件事
 
 这两年我有个毛病：看到一个新工具，就想装来试试。
@@ -41,6 +43,8 @@ AI 聊天入口、本地模型、模型转接器、网盘挂载、密码库、�
 ## 3. 我尝试了哪些办法
 
 我先做了一张很简单的表，只分三栏：**保留、停用、观察**。
+
+![20261225_ai-tools-subtraction_01](/images/posts/20261225-ai-tools-subtraction/20261225_ai-tools-subtraction_01.jpg)
 
 判断标准也只有三条：最近一个月我真正用过它吗？它是在帮我干活，还是在替我省事？如果它坏了，我能不能恢复？
 

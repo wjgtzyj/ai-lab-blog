@@ -1,4 +1,24 @@
 {
+  "/images/posts/20261225-ai-tools-subtraction/20261225_ai-tools-subtraction_01.jpg": {
+    "h": 900,
+    "w": 1600,
+    "webp": "/images/posts/20261225-ai-tools-subtraction/20261225_ai-tools-subtraction_01.webp"
+  },
+  "/images/posts/20261225-ai-tools-subtraction/20261225_ai-tools-subtraction_cover.jpg": {
+    "h": 900,
+    "w": 1600,
+    "webp": "/images/posts/20261225-ai-tools-subtraction/20261225_ai-tools-subtraction_cover.webp"
+  },
+  "/images/posts/20261225-auto-backup-missing/20261225_auto-backup-missing_01.jpg": {
+    "h": 900,
+    "w": 1600,
+    "webp": "/images/posts/20261225-auto-backup-missing/20261225_auto-backup-missing_01.webp"
+  },
+  "/images/posts/20261225-auto-backup-missing/20261225_auto-backup-missing_cover.jpg": {
+    "h": 900,
+    "w": 1600,
+    "webp": "/images/posts/20261225-auto-backup-missing/20261225_auto-backup-missing_cover.webp"
+  },
   "/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_01.jpg": {
     "h": 900,
     "w": 1600,
@@ -28,5 +48,15 @@
     "h": 900,
     "w": 1600,
     "webp": "/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_cover.webp"
+  },
+  "/images/posts/dify-first-workflow/dify-first-workflow_01.jpg": {
+    "h": 900,
+    "w": 1600,
+    "webp": "/images/posts/dify-first-workflow/dify-first-workflow_01.webp"
+  },
+  "/images/posts/jikeang-openlist-docker/jikeang-openlist-docker_01.jpg": {
+    "h": 900,
+    "w": 1600,
+    "webp": "/images/posts/jikeang-openlist-docker/jikeang-openlist-docker_01.webp"
   }
 }
