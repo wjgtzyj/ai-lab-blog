@@ -85,7 +85,7 @@ params:
         artist: "AI 原创轻音乐"
         src: "music/field-dusk.m4a"
   contact:
-    email: "lckrzyj@gmail.com"
+    email: "56416427@qq.com"
   comments: true
   # 2026-12-24 起评论区改用自建 Artalk（匿名留言，不用 GitHub 登录）。
   # 原 Giscus 配置留底：想换回去就取消下面注释，并恢复 layouts/_partials/comments-giscus.html.bak。
@@ -122,10 +122,6 @@ menu:
       name: 归档
       url: /archives/
       weight: 10
-    - identifier: tags
-      name: 标签
-      url: /tags/
-      weight: 20
     - identifier: about
       name: 关于
       url: /about/

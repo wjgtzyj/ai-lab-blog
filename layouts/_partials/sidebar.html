@@ -53,7 +53,6 @@
     <ul>
       <li><a href="{{ site.Home.RelPermalink }}" class="{{ if .IsHome }}active{{ end }}">首页</a></li>
       <li><a href="{{ "/archives/" | relURL }}" class="{{ if eq $current ("/archives/" | relURL) }}active{{ end }}">归档</a></li>
-      <li><a href="{{ "/tags/" | relURL }}" class="{{ if or (eq .Kind "taxonomy") (eq .Section "tags") }}active{{ end }}">标签</a></li>
       <li><a href="{{ "/about/" | relURL }}" class="{{ if eq $current ("/about/" | relURL) }}active{{ end }}">关于我</a></li>
     </ul>
   </nav>
@@ -71,25 +70,6 @@
       {{- end }}
     </ul>
   </section>
-
-  {{- with site.Taxonomies.tags }}
-  {{- $tags := .ByCount }}
-  <section class="side-card side-tags">
-    <div class="side-tags-head">
-      <h3 class="side-title">🏷️ 标签</h3>
-      {{- if gt (len $tags) 8 }}
-      <button type="button" class="side-tags-toggle" aria-expanded="false" aria-controls="sideTagCloud" data-collapsed-text="展开全部" data-expanded-text="收起">
-        <span class="side-tags-toggle-text">展开全部</span><span class="side-tags-count">{{ len $tags }}</span>
-      </button>
-      {{- end }}
-    </div>
-    <div class="side-tag-cloud" id="sideTagCloud">
-      {{- range $i, $tag := $tags }}
-      <a href="{{ .Page.RelPermalink }}"{{ if ge $i 8 }} class="side-tag-extra"{{ end }}>#{{ .Page.LinkTitle }}<sup>{{ .Count }}</sup></a>
-      {{- end }}
-    </div>
-  </section>
-  {{- end }}
 
   {{- with site.Params.sidebar.motto }}
   <section class="side-quote">
