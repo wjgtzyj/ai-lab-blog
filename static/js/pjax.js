@@ -63,30 +63,47 @@
   }
 
   function runScripts(container, newDoc) {
+    // 按页面里原来的先后顺序挨个执行：外链脚本要等它加载、执行完，
+    // 再跑排在后面的内联脚本。
+    // （2026-12-26 修：原来是把脚本一个个塞回页面就完事，内联脚本会抢在外链脚本
+    //   加载完之前执行。文章页的 Artalk 初始化一看 `typeof Artalk === 'undefined'`
+    //   就直接 return，于是第一次通过 PJAX 点进文章时不出现留言框，刷新才正常。）
+    var chain = Promise.resolve();
+
     container.querySelectorAll('script').forEach(function (oldScript) {
-      var s = document.createElement('script');
-      Array.prototype.forEach.call(oldScript.attributes, function (attr) {
-        s.setAttribute(attr.name, attr.value);
+      chain = chain.then(function () {
+        return new Promise(function (resolve) {
+          var s = document.createElement('script');
+          Array.prototype.forEach.call(oldScript.attributes, function (attr) {
+            s.setAttribute(attr.name, attr.value);
+          });
+          if (oldScript.src) {
+            s.async = false;
+            s.addEventListener('load', resolve);
+            s.addEventListener('error', resolve);
+            oldScript.parentNode.replaceChild(s, oldScript);
+          } else {
+            s.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(s, oldScript);
+            resolve();
+          }
+        });
       });
-      if (oldScript.src) {
-        s.async = false;
-      } else {
-        s.textContent = oldScript.textContent;
-      }
-      oldScript.parentNode.replaceChild(s, oldScript);
     });
 
-    // 搜索页的 fastsearch 脚本在 head 里，通过 PJAX 进入搜索页时需要重新执行一次
-    if (container.querySelector('#searchInput')) {
-      var searchScript = newDoc.querySelector('head script[src*="/assets/js/search"]');
-      if (searchScript) {
-        var sc = document.createElement('script');
-        Array.prototype.forEach.call(searchScript.attributes, function (attr) {
-          sc.setAttribute(attr.name, attr.value);
-        });
-        document.body.appendChild(sc);
+    chain.then(function () {
+      // 搜索页的 fastsearch 脚本在 head 里，通过 PJAX 进入搜索页时需要重新执行一次
+      if (container.querySelector('#searchInput')) {
+        var searchScript = newDoc.querySelector('head script[src*="/assets/js/search"]');
+        if (searchScript) {
+          var sc = document.createElement('script');
+          Array.prototype.forEach.call(searchScript.attributes, function (attr) {
+            sc.setAttribute(attr.name, attr.value);
+          });
+          document.body.appendChild(sc);
+        }
       }
-    }
+    });
   }
 
   async function load(url, push) {
