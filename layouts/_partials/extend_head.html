@@ -8,6 +8,9 @@
 <meta name="baidu-site-verification" content="{{ . }}">
 {{- end }}
 
+{{- /* 标签详情页的 noindex 由 content/tags/_index.md 里的 cascade 控制，
+     主题会自动输出 <meta name="robots" content="noindex, nofollow">，这里不用再写一遍。 */ -}}
+
 {{- /* 百度统计（hugo.yaml → params.baiduAnalyticsId）；PJAX 切页时补一次 pageview */ -}}
 {{- with site.Params.baiduAnalyticsId }}
 <script>

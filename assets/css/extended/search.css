@@ -10,9 +10,19 @@
     align-items: center;
 }
 
+/* 输入框左侧的放大镜图标：让人一眼看出这是搜索框 */
+.side-search-icon {
+    position: absolute;
+    left: 11px;
+    display: flex;
+    align-items: center;
+    color: var(--secondary);
+    pointer-events: none;
+}
+
 .side-search-input {
     width: 100%;
-    padding: 8px 28px 8px 12px;
+    padding: 8px 28px 8px 32px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--code-bg);
@@ -28,13 +38,13 @@
     color: var(--secondary);
     font-size: 12px;
     font-weight: 400;
-    text-align: center;
+    text-align: left;
 }
 
 .side-search-input:placeholder-shown {
-    padding-left: 12px;
-    padding-right: 12px;
-    text-align: center;
+    padding-left: 32px;
+    padding-right: 28px;
+    text-align: left;
 }
 
 .side-search-input:focus {

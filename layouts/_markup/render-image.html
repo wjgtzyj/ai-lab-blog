@@ -1,0 +1,47 @@
+{{- /* 站点覆盖版图片渲染钩子（PaperMod 原版只认识页面自带资源，认不出 static/ 里的图）。
+
+     做的事：
+       1. static/images/ 里的配图 → 输出 <picture>，优先加载 WebP（旧浏览器自动回退 JPG）；
+       2. 补上 width / height，浏览器提前占位，页面加载时不再「跳一下」；
+       3. 宽高和 WebP 路径来自 data/images.json，由 scripts/optimize-images.py 生成。
+
+     新加了文章配图后，记得跑一次：python3 scripts/optimize-images.py */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $webp := "" -}}
+{{- $width := "" -}}
+{{- $height := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- $key := cond (hasPrefix $path "/") $path (printf "/%s" $path) -}}
+  {{- with hugo.Data.images -}}
+    {{- with index . $key -}}
+      {{- $webp = .webp -}}
+      {{- $width = printf "%v" .w -}}
+      {{- $height = printf "%v" .h -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $webp -}}
+    {{- /* 页面自带资源或 assets/ 资源：按主题原逻辑取地址和原始尺寸 */ -}}
+    {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+      {{- $src = .RelPermalink -}}
+      {{- $width = printf "%v" .Width -}}
+      {{- $height = printf "%v" .Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* 作者在 Markdown 里手写的其它属性（比如 class）原样保留 */ -}}
+{{- $extra := "" -}}
+{{- range $k, $v := .Attributes -}}
+  {{- if not (in (slice "src" "alt" "title" "width" "height" "loading" "decoding") $k) -}}
+    {{- $extra = printf "%s %s=%q" $extra $k $v -}}
+  {{- end -}}
+{{- end -}}
+{{- if $webp -}}
+<picture>
+  <source srcset="{{ $webp | relURL }}" type="image/webp">
+  <img src="{{ $src | relURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} width="{{ $width }}" height="{{ $height }}" loading="lazy" decoding="async"{{ $extra | safeHTMLAttr }}>
+</picture>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="lazy" decoding="async"{{ $extra | safeHTMLAttr }}>
+{{- end -}}

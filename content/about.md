@@ -5,6 +5,9 @@ summary: "about"
 ShowToc: false
 ShowBreadCrumbs: false
 comments: false
+# 关于页不显示「几分钟 · 多少字」，那是对文章才有意义的信息
+ShowReadingTime: false
+ShowWordCount: false
 ---
 
 你好，我是**耕夫**，一个中年普通上班族。用大白话记录自己如何学习AI、管理家庭数字资产、搭建个人数字生活体系。

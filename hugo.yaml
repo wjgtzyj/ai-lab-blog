@@ -29,6 +29,8 @@ params:
   googleSiteVerification: "FYUz8X0RhPg61LmRfTHJDeWzTw_OKoWen41cxRt9QSg"
   title: "数字试验田"
   description: "耕夫的 AI 与数字生活折腾笔记"
+  # 页面自己没有配图时的分享封面（og:image）兜底，用首页横幅
+  images: ["/images/field-banner.jpg"]
   keywords: ["AI Agent", "Dify", "Open WebUI", "极空间", "NAS", "OpenList", "数字试验田", "折腾笔记"]
   author: "耕夫"
   DateFormat: "2006-01-02"

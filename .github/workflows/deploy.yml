@@ -32,6 +32,14 @@ jobs:
           wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
           && sudo dpkg -i ${{ runner.temp }}/hugo.deb
 
+      - name: Optimize images (WebP + size manifest)
+        # 新加了文章配图时自动转 WebP、生成 data/images.json（宽高）。
+        # 失败也不影响发布：最坏情况就是图片不转 WebP、少了宽高。
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/optimize-images.py
+
       - name: Build with Hugo
         run: hugo --minify
 

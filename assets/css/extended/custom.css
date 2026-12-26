@@ -64,6 +64,15 @@ html {
     text-decoration-color: var(--accent);
 }
 
+/* 深色 / 浅色切换按钮放在导航最右边（见 layouts/_partials/header.html） */
+.header-nav #menu {
+    margin-left: auto;
+}
+
+.nav-switches {
+    align-items: center;
+}
+
 /* 主区域 + 右侧栏 */
 .site-layout {
     display: grid;
@@ -123,7 +132,7 @@ html {
     opacity: 0.95;
 }
 
-.field-hero-overlay h2 {
+.field-hero-overlay h1 {
     margin: 0 0 8px;
     font-size: 29px;
     line-height: 1.28;
@@ -148,6 +157,11 @@ html {
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
+/* 主题给首页简介卡片定了 320px 最小高度，文字少时下半截会空一大块；这里取消 */
+.first-entry {
+    min-height: 0;
+}
+
 .post-entry {
     background-image:
         linear-gradient(100deg,
@@ -166,9 +180,15 @@ html {
     box-shadow: 0 10px 24px rgba(47, 143, 91, 0.10);
 }
 
-.first-entry .entry-header h1,
+.first-entry .entry-header h2,
 .post-entry .entry-header h2 {
     color: var(--primary);
+}
+
+/* 主题给 h2 的默认字号是 40px，这里按原来 h1 的观感收回来 */
+.first-entry .entry-header h2 {
+    font-size: 34px;
+    line-height: 1.3;
 }
 
 /* 侧边栏 */
@@ -273,20 +293,11 @@ html {
 .side-nav a {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     padding: 7px 10px;
     border-radius: 9px;
     font-size: 14px;
     color: var(--content);
     transition: background 0.15s ease, color 0.15s ease;
-}
-
-.side-nav a::after {
-    content: "→";
-    font-size: 12px;
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .side-nav a:hover,
@@ -295,14 +306,21 @@ html {
     color: var(--accent);
 }
 
-.side-nav a:hover::after,
-.side-nav a.active::after {
-    opacity: 0.75;
-    transform: none;
-}
-
 .side-nav a.active {
     font-weight: 600;
+}
+
+/* 导航分两组：栏目 / 站内 */
+.side-nav-label {
+    margin: 10px 0 4px;
+    padding-left: 10px;
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    color: var(--secondary);
+}
+
+.side-nav-label:first-of-type {
+    margin-top: 2px;
 }
 
 .side-posts li a {
@@ -509,7 +527,7 @@ body > .field-footer-tag {
         --gap: 20px;
     }
 
-    .field-hero-overlay h2 {
+    .field-hero-overlay h1 {
         font-size: 25px;
     }
 
@@ -602,7 +620,7 @@ body > .field-footer-tag {
         padding: 18px 24px;
     }
 
-    .field-hero-overlay h2 {
+    .field-hero-overlay h1 {
         font-size: 22px;
     }
 
@@ -733,12 +751,12 @@ body > .field-footer-tag {
         padding: 14px 14px 0;
     }
 
+    /* 让 .main 变成 display:contents，它的子元素就能和侧边栏一起排序 */
     .site-layout .main {
-        order: 2;
+        display: contents;
     }
 
     .sidebar {
-        order: 1;
         position: static;
         display: flex;
         width: 100%;
@@ -750,6 +768,41 @@ body > .field-footer-tag {
 
     .sidebar > :not(.side-search) {
         display: none;
+    }
+
+    /* 列表页：横幅(1) → 搜索(2) → 简介(3) → 文章(4) → 其它(5) */
+    body.list .site-layout .main > * {
+        order: 5;
+    }
+
+    body.list .site-layout .main > .field-hero {
+        order: 1;
+    }
+
+    body.list .sidebar {
+        order: 2;
+    }
+
+    body.list .site-layout .main > .first-entry {
+        order: 3;
+    }
+
+    body.list .site-layout .main > .post-entry {
+        order: 4;
+    }
+
+    /* 404 页：提示在前，搜索框在后 */
+    body.list .site-layout .main > .nf-wrap {
+        order: 1;
+    }
+
+    /* 文章页：正文在前，搜索框放到最后 */
+    body.single-page .site-layout .main > * {
+        order: 1;
+    }
+
+    body.single-page .sidebar {
+        order: 2;
     }
 
     .side-search {
@@ -814,7 +867,7 @@ body > .field-footer-tag {
         margin-bottom: 5px;
     }
 
-    .field-hero-overlay h2 {
+    .field-hero-overlay h1 {
         font-size: 19px;
         margin-bottom: 5px;
     }
@@ -827,7 +880,7 @@ body > .field-footer-tag {
         min-height: 0;
     }
 
-    .first-entry .entry-header h1 {
+    .first-entry .entry-header h2 {
         font-size: 27px;
         line-height: 1.35;
     }

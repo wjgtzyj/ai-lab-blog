@@ -1,0 +1,41 @@
+{{- define "main" }}
+<div class="nf-wrap">
+  <p class="nf-emoji" aria-hidden="true">🌾</p>
+  <h1 class="nf-title">这块地还没开垦</h1>
+  <p class="nf-desc">你要找的页面可能改了名字、搬了家，或者链接输错了。别急，换个方式找找看。</p>
+  <div class="nf-actions">
+    <a class="nf-btn nf-btn-primary" href="{{ site.Home.RelPermalink }}">回首页看看</a>
+    <a class="nf-btn" href="{{ "/archives/" | relURL }}">翻翻归档</a>
+  </div>
+  <form class="nf-search" id="nfSearch" role="search">
+    <label class="nf-search-label" for="nfSearchInput">或者直接搜站内文章</label>
+    <div class="nf-search-box">
+      <input id="nfSearchInput" class="nf-search-input" type="search" placeholder="搜索站内文章…" autocomplete="off" maxlength="64">
+      <button class="nf-search-btn" type="submit">搜索</button>
+    </div>
+  </form>
+</div>
+<script>
+(function () {
+  var form = document.getElementById('nfSearch');
+  if (!form || form.getAttribute('data-ready') === '1') return;
+  form.setAttribute('data-ready', '1');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = document.getElementById('nfSearchInput');
+    var q = input ? input.value.trim() : '';
+    if (!q) return;
+    // 侧边栏搜索框就在本页：把关键词塞进去，触发它的站内搜索
+    var side = document.getElementById('sideSearchInput');
+    if (side) {
+      side.value = q;
+      side.dispatchEvent(new Event('input', { bubbles: true }));
+      side.focus();
+      side.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      window.location.href = {{ site.Home.RelPermalink | jsonify | safeJS }};
+    }
+  });
+})();
+</script>
+{{- end }}{{/* end main */ -}}

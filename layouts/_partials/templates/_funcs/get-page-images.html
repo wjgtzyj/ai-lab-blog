@@ -1,0 +1,63 @@
+{{- /* 站点覆盖版：在 PaperMod 原版基础上加一条规则——
+     文章没有单独指定封面时，自动拿正文里第一张站内图片当分享封面（og:image）。
+     这样以后新文章不用手写 images 参数，转发到微信 / 微博 / QQ 也带图。 */ -}}
+{{- $imgs := slice }}
+{{- $imgParams := .Params.images }}
+{{- $resources := .Resources.ByType "image" -}}
+{{/* Find featured image resources if the images parameter is empty. */}}
+{{- if not $imgParams }}
+  {{- $featured := $resources.GetMatch "*feature*" -}}
+  {{- if not $featured }}{{ $featured = $resources.GetMatch "{*cover*,*thumbnail*}" }}{{ end -}}
+  {{- with $featured }}
+    {{- $imgs = $imgs | append (dict
+      "Image" .
+      "RelPermalink" .RelPermalink
+      "Permalink" .Permalink) }}
+  {{- end }}
+{{- end }}
+{{/* 站点扩展：正文第一张 /images/ 下的图片（Markdown 写法 ![说明](/images/...)） */}}
+{{- if and (not $imgParams) (not $imgs) }}
+  {{- with .RawContent }}
+    {{- $found := findRE `!\[[^\]]*\]\((/images/[^)\s]+)\)` . 1 -}}
+    {{- with $found }}
+      {{- $url := index . 0 | replaceRE `^!\[[^\]]*\]\(([^)\s]+)\)$` "$1" -}}
+      {{- $imgs = $imgs | append (dict
+        "RelPermalink" (relURL $url)
+        "Permalink" (absURL $url)
+      ) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{/* Use the first one of site images as the fallback. */}}
+{{- if and (not $imgParams) (not $imgs) }}
+  {{- with site.Params.images }}
+    {{- $imgParams = first 1 . }}
+  {{- end }}
+{{- end }}
+{{/* Parse page's images parameter. */}}
+{{- range $imgParams }}
+  {{- $img := . }}
+  {{- $url := urls.Parse $img }}
+  {{- if eq $url.Scheme "" }}
+    {{/* Internal image. */}}
+    {{- with $resources.GetMatch $img -}}
+      {{/* Image resource. */}}
+      {{- $imgs = $imgs | append (dict
+        "Image" .
+        "RelPermalink" .RelPermalink
+        "Permalink" .Permalink) }}
+    {{- else }}
+      {{- $imgs = $imgs | append (dict
+        "RelPermalink" (relURL $img)
+        "Permalink" (absURL $img)
+      ) }}
+    {{- end }}
+  {{- else }}
+    {{/* External image */}}
+    {{- $imgs = $imgs | append (dict
+      "RelPermalink" $img
+      "Permalink" $img
+    ) }}
+  {{- end }}
+{{- end }}
+{{- return $imgs }}

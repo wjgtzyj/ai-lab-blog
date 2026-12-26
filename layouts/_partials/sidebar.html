@@ -19,18 +19,22 @@
     <p class="side-about">{{ site.Params.sidebar.about | default site.Params.description }}</p>
     {{- with site.Params.contact.email }}
     {{- $parts := split . "@" }}
-    <p class="side-contact">📮 <a class="js-email" href="#" data-u="{{ index $parts 0 }}" data-d="{{ index $parts 1 }}" rel="nofollow">{{ index $parts 0 }} [at] {{ index $parts 1 }}</a></p>
+    {{- /* 页面上不直接写出邮箱地址（少招垃圾邮件），点一下由脚本拼出 mailto */}}
+    <p class="side-contact">📮 <a class="js-email" href="#" data-u="{{ index $parts 0 }}" data-d="{{ index $parts 1 }}" rel="nofollow">点此写邮件</a></p>
     {{- end }}
   </section>
 
   <section class="side-card side-search" id="side-search" data-index="{{ "index.json" | relURL }}" aria-label="站内搜索">
     <div class="side-search-box">
-      <input id="sideSearchInput" class="side-search-input" type="search" placeholder="按回车搜全网" aria-label="搜索，按回车搜全网" autocomplete="off" maxlength="64">
+      <span class="side-search-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.35" y2="16.35"></line></svg>
+      </span>
+      <input id="sideSearchInput" class="side-search-input" type="search" placeholder="搜索站内文章…" aria-label="搜索站内文章，按回车搜全网" autocomplete="off" maxlength="64">
       <button type="button" id="sideSearchClear" class="side-search-clear" aria-label="清空搜索" hidden>×</button>
     </div>
     <ul id="sideSearchResults" class="side-search-results" aria-label="站内搜索结果" hidden></ul>
     <div class="side-search-web">
-      <span class="side-search-web-label">全网：</span>
+      <span class="side-search-web-label">搜全网：</span>
       <a class="side-web-btn" data-engine="bing" href="#" target="_blank" rel="noopener noreferrer">Bing</a>
       <a class="side-web-btn" data-engine="baidu" href="#" target="_blank" rel="noopener noreferrer">百度</a>
       <a class="side-web-btn" data-engine="google" href="#" target="_blank" rel="noopener noreferrer">Google</a>
@@ -39,11 +43,15 @@
 
   <nav class="side-card side-nav" aria-label="站内导航">
     <h3 class="side-title">🌱 试验田导航</h3>
+    <p class="side-nav-label">栏目</p>
     <ul>
-      <li><a href="{{ site.Home.RelPermalink }}" class="{{ if .IsHome }}active{{ end }}">首页</a></li>
       {{- range (where (where site.Pages "Kind" "term") "Section" "categories").ByWeight }}
       <li><a href="{{ .RelPermalink }}" class="{{ if or (eq $current .RelPermalink) (in $activeCats .RelPermalink) }}active{{ end }}">{{ .LinkTitle }}</a></li>
       {{- end }}
+    </ul>
+    <p class="side-nav-label">站内</p>
+    <ul>
+      <li><a href="{{ site.Home.RelPermalink }}" class="{{ if .IsHome }}active{{ end }}">首页</a></li>
       <li><a href="{{ "/archives/" | relURL }}" class="{{ if eq $current ("/archives/" | relURL) }}active{{ end }}">归档</a></li>
       <li><a href="{{ "/tags/" | relURL }}" class="{{ if or (eq .Kind "taxonomy") (eq .Section "tags") }}active{{ end }}">标签</a></li>
       <li><a href="{{ "/about/" | relURL }}" class="{{ if eq $current ("/about/" | relURL) }}active{{ end }}">关于我</a></li>
