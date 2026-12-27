@@ -73,11 +73,6 @@
     var box = document.createElement('div');
     box.className = 'post-share';
 
-    var label = document.createElement('span');
-    label.className = 'post-share-label';
-    label.textContent = '分享这篇：';
-    box.appendChild(label);
-
     // 分享智能二选一：
     // 1) 支持系统原生分享的浏览器（手机、Win11 等）：只显示「📤 分享」，系统面板内已含微信、微博、复制链接与二维码；
     // 2) 不支持系统分享的浏览器（如部分桌面浏览器）：只显示「🔗 复制链接」兜底，保证任何访客都能一键复制链接。
