@@ -241,45 +241,11 @@
     load(url, true);
   });
 
-  // PJAX 替换正文后，主题原本绑在旧页面目录链接上的锚点跳转监听会失效；
-  // 这里用事件委托统一处理目录等站内 # 锚点（首次加载时主题已处理则跳过）。
-  document.addEventListener('click', function (e) {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if (!link) return;
-    if (link.target && link.target !== '_self') return;
-    if (link.hasAttribute('download')) return;
-    var href = link.getAttribute('href');
-    if (!href || href.charAt(0) !== '#' || href.length < 2) return;
-
-    var id = href.slice(1);
-    var decoded;
-    try {
-      decoded = decodeURIComponent(id);
-    } catch (err) {
-      decoded = id;
-    }
-    var target = document.getElementById(decoded);
-    if (!target) return;
-
-    saveCurrentScroll();
-    e.preventDefault();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      target.scrollIntoView();
-    } else {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-    if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) {
-      target.setAttribute('tabindex', '-1');
-    }
-    target.focus({ preventScroll: true });
-    var baseUrl = location.pathname + location.search;
-    if (decoded === 'top') {
-      history.replaceState({ pjax: true, pjaxY: 0 }, '', baseUrl);
-    } else {
-      history.pushState({ pjax: true }, '', baseUrl + '#' + id);
-    }
-  });
+  // 页内 # 锚点（如文章顶部「目录」链接）交给浏览器原生处理，不再拦截后自行 pushState：
+  // 原生 <a href="#..."> 跳转（即使正文由 PJAX 替换过也有效，因为原生锚点不依赖单个元素绑事件）
+  // 会建立标准 fragment 历史记录；用户在章节间跳转、向上滚动找目录后再后退时，
+  // 浏览器能准确回到目标章节，不会因 pushState 早于平滑滚动结束而把历史位置记成 0。
+  // 同页 popstate 在下方直接放行，不重拉 HTML、不重建评论区、不打断音乐。
 
   window.addEventListener('popstate', function (e) {
     // 同页（pathname 未变，只是目录 hash 或搜索页 ?q= 变化）：
