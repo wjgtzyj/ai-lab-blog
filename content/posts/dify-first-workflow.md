@@ -32,7 +32,7 @@ TocOpen: false
 - **LLM 节点（第二段）**：把上面提取得有点乱的内容，整理成固定格式；
 - **输出节点**：给出最终结果，我再人工过目。
 
-![dify-first-workflow_01](/images/posts/dify-first-workflow/dify-first-workflow_01.jpg)
+![示意图：Dify 四个节点组成的流水线，输入节点收材料，两个大模型节点分别负责提取和整理，最后输出结果由人工过目](/images/posts/dify-first-workflow/dify-first-workflow_01.jpg)
 
 一开始我想偷懒，让一个节点“又总结又分类又排版”，结果提示词越写越长，效果反而忽好忽坏。拆成两步之后，稳多了。
 

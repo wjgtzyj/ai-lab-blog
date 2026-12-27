@@ -16,7 +16,7 @@ TocOpen: false
 
 后来决定在家里那台极空间 NAS 上跑一个 **OpenList**（AList 的社区分支），把这些网盘聚到一个网页入口里。
 
-![jikeang-openlist-docker_01](/images/posts/jikeang-openlist-docker/jikeang-openlist-docker_01.jpg)
+![示意图：百度、夸克、天翼、谷歌四个网盘接入极空间 NAS 上的 OpenList，统一在网页里浏览、搜索和下载](/images/posts/jikeang-openlist-docker/jikeang-openlist-docker_01.jpg)
 
 ## 部署：四步跑起来
 
