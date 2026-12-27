@@ -274,9 +274,9 @@
 
     var actionUrl;
     try {
-      actionUrl = new URL(form.getAttribute('action') || '/search/', location.href);
+      actionUrl = new URL(form.getAttribute('action') || '/search.html', location.href);
     } catch (err) {
-      actionUrl = new URL('/search/', location.href);
+      actionUrl = new URL('/search.html', location.href);
     }
     var targetUrl = new URL(actionUrl.pathname, location.origin);
     targetUrl.searchParams.set('q', query);
@@ -303,6 +303,9 @@
 
     load(targetUrl, true);
   });
+
+  // 初次整页加载也统一按当前精确路径同步顶栏高亮（兼容非目录式地址如 /search.html）。
+  updateHeaderActive(new URL(location.href));
 
   hydrateEmails(document);
 })();

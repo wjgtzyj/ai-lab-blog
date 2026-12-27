@@ -130,7 +130,7 @@ menu:
       weight: 30
     - identifier: search
       name: 搜索
-      url: /search/
+      url: /search.html
       weight: 40
 
 markup:

@@ -1,4 +1,4 @@
-/* 侧边栏搜索入口：回车统一进入站内 /search/ 结果页（由表单原生提交与 pjax.js 接管）。
+/* 侧边栏搜索入口：回车统一进入站内 /search.html 结果页（由表单原生提交与 pjax.js 接管）。
    本文件只负责输入框清空按钮与 Esc 清空，不含任何外部搜索引擎跳转或链接。 */
 (function () {
   function syncClear(input) {
