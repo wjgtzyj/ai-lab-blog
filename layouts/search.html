@@ -16,11 +16,11 @@
 </header>
 
 <div id="searchbox" class="searchbox">
-    <input id="searchInput" disabled placeholder="输入关键词，即时显示站内文章"
+    <input id="searchInput" disabled placeholder="输入关键词，即时显示结果"
         aria-label="站内文章搜索" type="search" autocomplete="off" maxlength="64">
     <ul id="searchResults" class="searchResults" aria-label="站内搜索结果"></ul>
+    <p id="searchEmpty" class="search-empty" hidden>这块田里暂时没找到相关内容，换个短一点的词试试？</p>
 </div>
-<p class="post-meta">输入即显示站内文章结果；按 Esc 清空关键词。</p>
 
 <script>
 (function () {
@@ -68,8 +68,6 @@
         input.addEventListener('keydown', function (e) {
             if (e.key === 'Enter') e.preventDefault();
             if (e.key === 'Escape') {
-                // 主题 fastsearch.js 清空 input.value 不会触发 input 事件；
-                // 等它清空完成后同步去掉地址栏 ?q=，避免刷新后又恢复旧词
                 setTimeout(function () {
                     if (!document.body.contains(input)) return;
                     if (window.location.pathname.replace(/\/+$/, '') !== searchPath.replace(/\/+$/, '')) return;
@@ -83,12 +81,151 @@
         });
     }
 
-    // 在搜索页内用浏览器前进/后退切换不同的 ?q= 时同步输入框，不整页重载
+    // 浏览器前进/后退切换不同 ?q= 时同步输入框
     window.addEventListener('popstate', function () {
         if (!document.body.contains(input)) return;
         if (window.location.pathname.replace(/\/+$/, '') !== searchPath.replace(/\/+$/, '')) return;
         if (!input.disabled) setValueAndSearch(getUrlQuery());
     });
+
+    // ---------- 搜索结果展示增强：对齐箭头、正文摘要片段与关键词高亮、无结果提示 ----------
+    // 说明：不改动主题 fastsearch.js 的检索与键盘上下键逻辑（保留 li 内的 a.entry-link 透明链接），
+    // 只在 #searchResults 每次 replaceChildren 后装饰 li 内部布局。所有文本用 textContent 写入防注入。
+    window.__initSearchExtras = function () {
+        var curInput = document.getElementById('searchInput');
+        var curList = document.getElementById('searchResults');
+        var curEmpty = document.getElementById('searchEmpty');
+        if (!curInput || !curList) return;
+
+        if (window.__searchExtraObserver) {
+            try { window.__searchExtraObserver.disconnect(); } catch (e) {}
+        }
+
+        function getIndexMap() {
+            if (window.__searchIndexMapPromise) return window.__searchIndexMapPromise;
+            window.__searchIndexMapPromise = fetch('/index.json')
+                .then(function (r) { return r.ok ? r.json() : []; })
+                .then(function (arr) {
+                    var m = {};
+                    (Array.isArray(arr) ? arr : []).forEach(function (it) {
+                        try { m[new URL(it.permalink, location.origin).pathname] = it; } catch (e) {}
+                    });
+                    return m;
+                })
+                .catch(function () { return {}; });
+            return window.__searchIndexMapPromise;
+        }
+
+        function escapeReg(s) {
+            return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function appendHighlighted(parent, text, terms) {
+            var valid = terms.filter(function (t) { return t.length > 0; });
+            if (!valid.length) { parent.appendChild(document.createTextNode(text)); return; }
+            var re = new RegExp('(' + valid.map(escapeReg).join('|') + ')', 'gi');
+            var parts = text.split(re);
+            parts.forEach(function (seg) {
+                if (!seg) return;
+                var isHit = valid.some(function (t) { return seg.toLowerCase() === t.toLowerCase(); });
+                if (isHit) {
+                    var mk = document.createElement('mark');
+                    mk.textContent = seg;
+                    parent.appendChild(mk);
+                } else {
+                    parent.appendChild(document.createTextNode(seg));
+                }
+            });
+        }
+
+        function makeSnippet(doc, rawQuery, terms) {
+            var body = String((doc && doc.content) || '').replace(/\s+/g, ' ').trim();
+            var fallback = String((doc && doc.summary) || '').replace(/\s+/g, ' ').trim();
+            var source = body || fallback;
+            if (!source) return '';
+            var low = source.toLowerCase();
+            var bestIdx = -1;
+            // 优先找最长的查询词，命中位置更精准
+            var sortedTerms = terms.slice().sort(function (a, b) { return b.length - a.length; });
+            for (var i = 0; i < sortedTerms.length; i++) {
+                var idx = low.indexOf(sortedTerms[i].toLowerCase());
+                if (idx >= 0) { bestIdx = idx; break; }
+            }
+            if (bestIdx < 0) return source.slice(0, 76) + (source.length > 76 ? '……' : '');
+            var start = Math.max(0, bestIdx - 24);
+            var end = Math.min(source.length, bestIdx + 56);
+            return (start > 0 ? '……' : '') + source.slice(start, end) + (end < source.length ? '……' : '');
+        }
+
+        var enhancing = false;
+        function enhance() {
+            if (enhancing || !document.body.contains(curList)) return;
+            enhancing = true;
+            try {
+                var q = (curInput.value || '').trim();
+                var items = curList.querySelectorAll('li');
+                if (curEmpty) curEmpty.hidden = !(q && items.length === 0);
+                if (!q || items.length === 0) { enhancing = false; return; }
+
+                var terms = q.split(/\s+/).filter(Boolean);
+                items.forEach(function (li) {
+                    if (li.getAttribute('data-sr-q') === q) return;
+                    var link = li.querySelector('a.entry-link');
+                    var href = link ? link.getAttribute('href') : '';
+                    var pathname = '';
+                    try { pathname = new URL(href, location.href).pathname; } catch (e) { pathname = href; }
+                    var rawTitle = (li.childNodes.length && li.childNodes[0].nodeType === 3)
+                        ? li.childNodes[0].textContent
+                        : (li.getAttribute('aria-label') || (link ? link.getAttribute('aria-label') : '') || (curInput.value || ''));
+                    // 标题优先取 data 属性或第一个文本节点原始文字；若已被装饰过则从 sr-title 取纯文本
+                    var prevTitle = li.querySelector('.sr-title');
+                    if (prevTitle) rawTitle = prevTitle.textContent;
+
+                    var bodyWrap = document.createElement('div');
+                    bodyWrap.className = 'sr-body';
+                    var titleDiv = document.createElement('div');
+                    titleDiv.className = 'sr-title';
+                    appendHighlighted(titleDiv, rawTitle.trim(), terms);
+                    bodyWrap.appendChild(titleDiv);
+
+                    var snippetDiv = document.createElement('div');
+                    snippetDiv.className = 'sr-snippet';
+                    bodyWrap.appendChild(snippetDiv);
+
+                    li.setAttribute('data-sr-q', q);
+                    // 保留原 chevron svg 与 entry-link，重建文字区域为清晰的 flex 主块
+                    var svgs = li.querySelectorAll('svg');
+                    var keptSvg = svgs.length ? svgs[0] : null;
+                    li.replaceChildren();
+                    li.appendChild(bodyWrap);
+                    if (keptSvg) li.appendChild(keptSvg);
+                    if (link) li.appendChild(link);
+
+                    getIndexMap().then(function (map) {
+                        if (!document.body.contains(li)) return;
+                        if (li.getAttribute('data-sr-q') !== q) return;
+                        var doc = map[pathname];
+                        var text = doc ? makeSnippet(doc, q, terms) : '';
+                        if (text) {
+                            snippetDiv.textContent = '';
+                            appendHighlighted(snippetDiv, text, terms);
+                            snippetDiv.hidden = false;
+                        } else {
+                            snippetDiv.hidden = true;
+                        }
+                    });
+                });
+            } finally {
+                enhancing = false;
+            }
+        }
+
+        var obs = new MutationObserver(function () { enhance(); });
+        obs.observe(curList, { childList: true });
+        window.__searchExtraObserver = obs;
+        enhance();
+    };
+    window.__initSearchExtras();
 })();
 </script>
 {{- end }}{{/* end main */ -}}

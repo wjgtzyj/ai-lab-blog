@@ -42,21 +42,23 @@
     });
   }
 
-  // 复制 + 提示。剪贴板接口有时会一直不返回（比如不是真人点击触发），
-  // 所以 1 秒后不管成没成功都先给个提示，保证点了有反应。
+  // 复制 + 提示。剪贴板接口偶尔会因权限确认弹窗延迟返回：
+  // 放宽到 3.5 秒，且超时不直接断言失败，给中性提示避免「实际复制成功却提示失败」误导读者。
   function copyWithFeedback(text, okMsg, failMsg) {
     var settled = false;
-    function done(ok) {
+    function done(ok, isTimeout) {
       if (settled) return;
       settled = true;
-      showToast(ok ? okMsg : failMsg);
+      if (ok) showToast(okMsg);
+      else if (isTimeout) showToast('若浏览器弹出了复制权限请求请点允许，或直接复制地址栏链接粘贴');
+      else showToast(failMsg);
     }
     try {
       copy(text).then(function () { done(true); }, function () { done(false); });
     } catch (e) {
       done(false);
     }
-    setTimeout(function () { done(false); }, 1000);
+    setTimeout(function () { done(false, true); }, 3500);
   }
 
   // ---------- 文章页分享按钮 ----------
@@ -76,6 +78,21 @@
     label.textContent = '分享这篇：';
     box.appendChild(label);
 
+    // 手机等支持系统原生分享的浏览器：提供「📤 分享」一键调起系统分享面板（直达微信/QQ等）
+    if (typeof navigator.share === 'function') {
+      var shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'share-btn share-btn-primary';
+      shareBtn.textContent = '📤 分享';
+      shareBtn.addEventListener('click', function () {
+        navigator.share({ title: title, text: title, url: url }).catch(function (err) {
+          if (err && err.name === 'AbortError') return; // 用户自己取消分享，不弹提示打扰
+          showToast('系统分享未打开，可点「复制链接」粘贴到微信或聊天窗口');
+        });
+      });
+      box.appendChild(shareBtn);
+    }
+
     var copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'share-btn';
@@ -90,7 +107,7 @@
     box.appendChild(copyBtn);
 
     var weibo = document.createElement('a');
-    weibo.className = 'share-btn';
+    weibo.className = 'share-btn share-btn-secondary';
     weibo.target = '_blank';
     weibo.rel = 'noopener noreferrer';
     weibo.textContent = '微博';

@@ -1,0 +1,73 @@
+{{- /* 站点覆盖版 JSON-LD 结构化数据（替代 PaperMod schema_json.html）：
+       1) BlogPosting 只对 posts 下的文章输出，避免关于/归档/搜索页被标成 0001-01-01 的 0 字文章；
+       2) BreadcrumbList 按页面真实分类关系生成「主页 › 所属栏目 › 文章标题」，不再依赖已取消的 /posts/ 列表页。
+       不修改 themes/ 原文件。 */ -}}
+{{- if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
+  "name": {{ site.Title }},
+  "url": {{ site.Home.Permalink }},
+  "description": {{ site.Params.description | plainify | truncate 180 | safeHTML }},
+  {{- if (eq site.Params.schema.publisherType "Person") }}
+  "image": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }},
+  {{- else }}
+  "logo": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }},
+  {{- end }}
+  "sameAs": [
+    {{- if site.Params.schema.sameAs }}
+      {{ range $i, $e := site.Params.schema.sameAs }}{{ if $i }}, {{ end }}{{ trim $e " " }}{{ end }}
+    {{- else}}
+      {{ range $i, $e := site.Params.socialIcons }}{{ if $i }}, {{ end }}{{ trim $e.url " " | safeURL }}{{ end }}
+    {{- end}}
+  ]
+}
+</script>
+{{- else }}
+{{- $crumbs := slice (dict "name" (i18n "home" | default "首页") "url" .Site.Home.Permalink) -}}
+{{- if and (eq .Kind "page") (eq .Section "posts") -}}
+  {{- range .GetTerms "categories" -}}
+    {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+{{- else if and (eq .Kind "term") (eq .Section "categories") -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+{{- else if or .IsPage (eq .Layout "search") -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+{{- end -}}
+{{- if ge (len $crumbs) 2 -}}
+  {{- $items := slice -}}
+  {{- range $i, $c := $crumbs -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $c.name "item" $c.url) -}}
+  {{- end -}}
+  {{- $bc := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items -}}
+<script type="application/ld+json">{{ $bc | jsonify | safeJS }}</script>
+{{- end -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- $desc := "" -}}
+  {{- with .Description }}{{ $desc = . | plainify }}{{ else }}{{ $desc = .Summary | plainify }}{{ end -}}
+  {{- $kw := .Keywords | default .Params.tags | default (slice) -}}
+  {{- $imgs := partial "templates/_funcs/get-page-images" . -}}
+  {{- $imgUrl := "" -}}
+  {{- with index $imgs 0 }}{{ $imgUrl = .Permalink }}{{ end -}}
+  {{- $authorName := (.Params.author | default site.Params.author) | default "耕夫" -}}
+  {{- $post := dict
+      "@context" "https://schema.org"
+      "@type" "BlogPosting"
+      "headline" (.Title | plainify)
+      "name" (.Title | plainify)
+      "description" $desc
+      "keywords" $kw
+      "wordCount" (printf "%d" .WordCount)
+      "inLanguage" "zh-CN"
+      "datePublished" (.PublishDate.Format "2006-01-02T15:04:05-07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+      "author" (dict "@type" "Person" "name" $authorName)
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+      "publisher" (dict "@type" "Organization" "name" site.Title "logo" (dict "@type" "ImageObject" "url" (site.Params.assets.favicon | default "favicon.ico" | absURL)))
+  -}}
+  {{- if $imgUrl }}{{ $post = merge $post (dict "image" $imgUrl) }}{{ end -}}
+<script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
+{{- end -}}
+{{- end -}}

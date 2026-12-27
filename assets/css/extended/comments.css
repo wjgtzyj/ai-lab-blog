@@ -26,3 +26,24 @@
     width: 100%;
     --at-color-main: var(--primary);
 }
+
+/* 2026-12-28 统一评论区为田野绿（覆盖 Artalk 默认亮蓝 #0083ff） */
+.artalk {
+    --at-color-main: var(--accent, #2f8f5b) !important;
+    --at-color-main-hover: #26734a !important;
+}
+.artalk .atk-send-btn {
+    background-color: var(--accent, #2f8f5b) !important;
+    border-color: var(--accent, #2f8f5b) !important;
+    color: #ffffff !important;
+}
+.artalk .atk-send-btn:hover {
+    background-color: #26734a !important;
+    border-color: #26734a !important;
+}
+.artalk .atk-input:focus,
+.artalk textarea:focus,
+.artalk .atk-textarea:focus {
+    border-color: var(--accent, #2f8f5b) !important;
+    box-shadow: 0 0 0 2px var(--accent-soft, rgba(47, 143, 91, 0.14)) !important;
+}

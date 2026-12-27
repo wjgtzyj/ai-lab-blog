@@ -12,7 +12,7 @@
 {{- end }}
 {{- $isPost := and (eq .Kind "page") (eq .Section "posts") }}
 {{- $tocHTML := .TableOfContents }}
-{{- $hasSideToc := and $isPost (.Param "ShowToc") (strings.Contains $tocHTML "<li") }}
+{{- $hasSideToc := and $isPost (.Param "ShowToc") (ge .WordCount 1000) (strings.Contains $tocHTML "<li") }}
 {{- $mode := "default" }}
 {{- if $hasSideToc }}
   {{- $mode = "article" }}

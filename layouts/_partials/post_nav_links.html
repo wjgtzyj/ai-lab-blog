@@ -1,0 +1,29 @@
+{{- /* 站点覆盖版文章上下篇导航：明确区分「更新一篇」（发布日期更晚）与「更早一篇」（发布日期更早），
+       不用「上一页/下一页」分页词；不修改全局 i18n，文章列表分页按钮不受影响。 */ -}}
+{{- $all := (where .Site.RegularPages "Section" "posts").ByPublishDate.Reverse -}}
+{{- $newer := "" -}}
+{{- $older := "" -}}
+{{- range $p := $all -}}
+  {{- if and (ne $p.RelPermalink $.RelPermalink) (gt $p.PublishDate $.PublishDate) -}}
+    {{- $newer = $p -}}
+  {{- end -}}
+  {{- if and (ne $p.RelPermalink $.RelPermalink) (lt $p.PublishDate $.PublishDate) (not $older) -}}
+    {{- $older = $p -}}
+  {{- end -}}
+{{- end -}}
+{{- if or $newer $older }}
+<nav class="paginav post-sibling-nav" aria-label="文章导航">
+  {{- with $newer }}
+  <a class="prev" href="{{ .Permalink }}">
+    <span class="title">← 更新一篇</span>
+    <span class="sibling-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $older }}
+  <a class="next" href="{{ .Permalink }}">
+    <span class="title">更早一篇 →</span>
+    <span class="sibling-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

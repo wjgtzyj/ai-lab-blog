@@ -33,15 +33,20 @@
 {{- /* 作者在 Markdown 里手写的其它属性（比如 class）原样保留 */ -}}
 {{- $extra := "" -}}
 {{- range $k, $v := .Attributes -}}
-  {{- if not (in (slice "src" "alt" "title" "width" "height" "loading" "decoding") $k) -}}
+  {{- if not (in (slice "src" "alt" "title" "width" "height" "loading" "decoding" "fetchpriority") $k) -}}
     {{- $extra = printf "%s %s=%q" $extra $k $v -}}
   {{- end -}}
 {{- end -}}
+{{- /* 每张文章的第一张 Markdown 图（通常为文首封面大图）立即加载并提升优先级，改善首屏 LCP；其余插图继续懒加载 */ -}}
+{{- $imgCount := (.Page.Store.Get "mdInlineImgCount") | default 0 -}}
+{{- $imgCount = add $imgCount 1 -}}
+{{- .Page.Store.Set "mdInlineImgCount" $imgCount -}}
+{{- $loadAttrs := cond (eq $imgCount 1) `loading="eager" fetchpriority="high" decoding="async"` `loading="lazy" decoding="async"` -}}
 {{- if $webp -}}
 <picture>
   <source srcset="{{ $webp | relURL }}" type="image/webp">
-  <img src="{{ $src | relURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} width="{{ $width }}" height="{{ $height }}" loading="lazy" decoding="async"{{ $extra | safeHTMLAttr }}>
+  <img src="{{ $src | relURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} width="{{ $width }}" height="{{ $height }}" {{ $loadAttrs | safeHTMLAttr }}{{ $extra | safeHTMLAttr }}>
 </picture>
 {{- else -}}
-<img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="lazy" decoding="async"{{ $extra | safeHTMLAttr }}>
+<img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} {{ $loadAttrs | safeHTMLAttr }}{{ $extra | safeHTMLAttr }}>
 {{- end -}}

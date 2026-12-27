@@ -12,6 +12,7 @@ buildFuture: false
 buildExpired: false
 pagination:
   pagerSize: 10
+summaryLength: 120
 
 outputs:
   home:
@@ -40,7 +41,7 @@ params:
   # Google Search Console：HTML 标记验证 content 里的值
   googleSiteVerification: "FYUz8X0RhPg61LmRfTHJDeWzTw_OKoWen41cxRt9QSg"
   title: "数字试验田"
-  description: "耕夫的 AI 与数字生活折腾笔记"
+  description: "耕夫的个人数字试验田：用大白话记录 AI 试验、家庭数字生活（NAS/备份/网盘）与读史处世随笔。"
   # 页面自己没有配图时的分享封面（og:image）兜底，用首页横幅
   images: ["/images/field-banner.jpg"]
   keywords: ["AI Agent", "Dify", "Open WebUI", "极空间", "NAS", "OpenList", "数字试验田", "折腾笔记"]
