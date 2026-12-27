@@ -10,13 +10,15 @@ ShowToc: true
 TocOpen: false
 ---
 
+**先说结论**：在极空间 NAS 上用 Docker 装 OpenList，能把散在几个网盘的文件收进同一个网页和电脑盘符里。装本身不难（应用商店卡住就改用 Compose），真正省心的是给每个网盘定好分工、摸对各自的授权方式，再配好 WebDAV 代理模式——同时牢记别把管理端口直接暴露到公网。
+
 ## 起因：网盘太多，找个文件要切好几个 App
 
 我的文件散在好几个网盘里：百度、夸克、天翼、谷歌。每次找东西，都要先想“那个文件在哪个盘”，再打开对应的 App，很折腾。
 
 后来决定在家里那台极空间 NAS 上跑一个 **OpenList**（AList 的社区分支），把这些网盘聚到一个网页入口里。
 
-![示意图：百度、夸克、天翼、谷歌四个网盘接入极空间 NAS 上的 OpenList，统一在网页里浏览、搜索和下载](/images/posts/jikeang-openlist-docker/jikeang-openlist-docker_01.jpg)
+![四个网盘统一接入一个网页入口示意图](/images/posts/jikeang-openlist-docker/jikeang-openlist-docker_01.jpg)
 
 ## 部署：先说一个我实际遇到的坑
 
