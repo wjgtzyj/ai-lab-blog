@@ -220,6 +220,20 @@
             }
         }
 
+        // 观察结果列表变化；同时直接监听输入框本身的变化/清空/Esc：
+        // 因为「无结果词」切换到「清空关键词」时，结果列表前后都是 0 项，childList 不变不会触发 MutationObserver，
+        // 必须靠输入事件兜底才能让无结果空态提示及时收起（延迟 70ms 排在 fastsearch 50ms 防抖之后执行）。
+        var timer = null;
+        function scheduleEnhance() {
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(enhance, 70);
+        }
+        if (curInput.getAttribute('data-sr-enhance-bound') !== '1') {
+            curInput.setAttribute('data-sr-enhance-bound', '1');
+            curInput.addEventListener('input', scheduleEnhance);
+            curInput.addEventListener('search', scheduleEnhance);
+            curInput.addEventListener('keyup', function (e) { if (e.key === 'Escape' || e.key === 'Backspace') scheduleEnhance(); });
+        }
         var obs = new MutationObserver(function () { enhance(); });
         obs.observe(curList, { childList: true });
         window.__searchExtraObserver = obs;
