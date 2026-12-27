@@ -71,14 +71,14 @@
     </form>
   </section>
 
-  {{- /* 分类卡（带篇数计数）：长文页桌面侧栏让位给目录，其他页面保留 */}}
+  {{- /* 分类卡（纯栏目名链接，不显示篇数）：长文页桌面侧栏让位给目录，其他页面保留 */}}
   {{- if ne $mode "article" }}
   <nav class="side-card side-nav" aria-label="栏目分类导航">
     <h3 class="side-title">🌱 栏目分类</h3>
     <ul>
       {{- range (where (where site.Pages "Kind" "term") "Section" "categories").ByWeight }}
       {{- if gt (len .Pages) 0 }}
-      <li><a href="{{ .RelPermalink }}" class="{{ if or (eq $current .RelPermalink) (in $activeCats .RelPermalink) }}active{{ end }}"><span class="side-cat-name">{{ .LinkTitle }}</span><span class="side-cat-count">{{ len .Pages }}</span></a></li>
+      <li><a href="{{ .RelPermalink }}" class="{{ if or (eq $current .RelPermalink) (in $activeCats .RelPermalink) }}active{{ end }}"><span class="side-cat-name">{{ .LinkTitle }}</span></a></li>
       {{- end }}
       {{- end }}
     </ul>
@@ -108,8 +108,8 @@
     {{- end }}
   {{- end }}
 
-  {{- /* 简短耕夫作者条：长文章页侧栏（目录下方）与搜索页显示 */}}
-  {{- if or (eq $mode "article") (eq $mode "search") }}
+  {{- /* 简短耕夫作者条：仅搜索页显示（文章页侧栏只保留本文目录，避免阅读时分心重复介绍） */}}
+  {{- if eq $mode "search" }}
   <section class="side-card side-profile side-profile-mini">
     <div class="side-mini-head">
       {{- with $miniAvatarURL }}
