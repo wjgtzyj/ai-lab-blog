@@ -22,10 +22,12 @@ outputs:
 params:
   # 首页浏览器标签标题（仅首页使用；文章、分类页标题格式不变）
   homeTitle: "数字试验田｜耕夫的 AI 实践、数字生活与读史随笔"
-  # 首页手选代表作：第 1 项为主推代表作，其余项为简洁文字链接（手机端只展示第 1 项）
+  # 首页耕夫推荐：默认只主推第 1 篇（featuredExtra: false），避免与下方「最近更新」文章列表重复。
+  # 以后文章多了想恢复「1 篇主推 + 2 篇补充链接」，把 featuredExtra 改成 true 即可。
+  featuredExtra: false
   featuredPicks:
     - slug: "20261225-auto-backup-missing"
-      reason: "设了自动备份不等于真的在跑：两台设备悄悄断档的复盘，附普通人三步自查法。"
+      reason: "设好自动备份不等于真的在跑：两台设备悄悄断档的复盘，花三分钟给你的备份做个体检。"
     - slug: "20261225-ai-tools-subtraction"
       label: "AI 工具"
     - slug: "20261225-huai-bi-qi-zui"
@@ -74,8 +76,17 @@ params:
     icp: "晋ICP备2026002830号"
     icpLink: "https://beian.miit.gov.cn/"
   sidebar:
-    about: "躬耕数字原野，打理个人试验田。"
-    motto: "一分耕耘，一分收获。"
+    authorName: "耕夫"
+    about: "一个爱折腾的中年普通上班族。学点 AI，打理数字生活，偶尔翻翻史书。"
+    motto: "好不好用，得自己下地试试。"
+  # 侧栏「试验记录」导读（手工维护 1~2 条即可；模板会自动检查文章存在才显示，绝不放内部进度编号）
+  experimentNotes:
+    - slug: "20261225-auto-backup-missing"
+      title: "自动备份真的每天都在跑吗？"
+      note: "周检复盘，部分项目仍待验证"
+    - slug: "20261225-ai-tools-subtraction"
+      title: "工具做减法，省下时间了吗？"
+      note: "阶段性记录与取舍"
   search:
     fields: ["title", "tags", "content", "summary"]
     limit: 20

@@ -11,29 +11,31 @@
   <div class="field-hero-overlay">
     <span class="hero-kicker">🌱 春种秋收 · 慢慢折腾</span>
     <h1>在数字田野里，种下一点好奇心</h1>
-    <p>AI 试验 · 数字生活 · 终身学习</p>
+    <p>AI 试验 · 数字生活 · 读史与人生</p>
   </div>
 </div>
 {{- end }}
 {{- end }}
 
-{{- /* 手选代表作区（配置在 hugo.yaml 的 params.featuredPicks）：
-     桌面显示第 1 篇代表作 + 后两篇简洁文字链接；手机只显示第 1 篇代表作，不塞分类胶囊 */ -}}
+{{- /* 耕夫推荐区（配置在 hugo.yaml 的 params.featuredPicks）：
+     默认桌面与手机统一只主推第 1 篇，下面接「最近更新」，避免推荐与列表紧挨重复。
+     若日后文章增多想恢复 1 主 2 辅，把 hugo.yaml 的 params.featuredExtra 改为 true。 */ -}}
 {{- with site.Params.featuredPicks }}
 {{- if gt (len .) 0 }}
 {{- $picks := . }}
 {{- $first := index . 0 }}
-<nav class="featured-picks" aria-label="耕夫手选代表作">
-  <p class="featured-picks-title">第一次来，先看这篇代表作</p>
+<nav class="featured-picks" aria-label="耕夫推荐">
+  <p class="featured-picks-title">🌱 耕夫推荐</p>
   {{- with site.GetPage (printf "/posts/%s" $first.slug) }}
   <div class="featured-primary">
     <a class="featured-primary-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
     {{- with $first.reason }}
     <p class="featured-reason">{{ . }}</p>
     {{- end }}
+    <a class="featured-cta" href="{{ .RelPermalink }}">阅读全文 →</a>
   </div>
   {{- end }}
-  {{- if gt (len $picks) 1 }}
+  {{- if and site.Params.featuredExtra (gt (len $picks) 1) }}
   <ul class="featured-secondary">
     {{- range $i, $item := $picks }}
     {{- if gt $i 0 }}
@@ -45,5 +47,6 @@
   </ul>
   {{- end }}
 </nav>
+<p class="home-recent-title">最近更新</p>
 {{- end }}
 {{- end }}

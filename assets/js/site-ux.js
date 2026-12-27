@@ -151,8 +151,19 @@
       var ap = u.pathname.replace(/\/+$/, '') || '/';
       var on = false;
       if (a.closest('.mm-cat-list')) {
-        var sideActive = document.querySelector('.side-nav a.active');
-        on = sideActive ? (new URL(sideActive.getAttribute('href'), location.href).pathname.replace(/\/+$/, '') === ap) : (ap === path);
+        if (ap === path) {
+          on = true;
+        } else {
+          // 文章页：直接读正文信息栏的分类链接判断，不依赖桌面侧栏是否渲染了分类卡（长文侧栏已改为本文目录）
+          on = false;
+          document.querySelectorAll('.post-single .post-meta a.post-category[href]').forEach(function (catA) {
+            try {
+              var cu = new URL(catA.getAttribute('href'), location.href);
+              var cp = cu.pathname.replace(/\/+$/, '') || '/';
+              if (cp === ap) on = true;
+            } catch (e) {}
+          });
+        }
       } else {
         on = (ap === path);
       }
