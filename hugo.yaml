@@ -85,6 +85,8 @@ params:
         artist: "AI 原创轻音乐"
         src: "music/field-dusk.m4a"
   contact:
+    # 公开联系邮箱集中配置：侧栏与「关于我」页都读这一处。确定独立公开邮箱后只改这里即可；
+    # 新地址未确定前保持现有值，不填写任何未开通或虚构的邮箱。
     email: "56416427@qq.com"
   comments: true
   # 2026-12-24 起评论区改用自建 Artalk（匿名留言，不用 GitHub 登录）。
@@ -126,6 +128,10 @@ menu:
       name: 关于
       url: /about/
       weight: 30
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 40
 
 markup:
   goldmark:
