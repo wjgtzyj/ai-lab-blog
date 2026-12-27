@@ -7,6 +7,8 @@
 - 手动重跑部署（拿不到有效 before SHA）时不回退全站推送，避免误耗百度每日 10 条共享配额；
   如需手动补推，可在 workflow_dispatch 输入框指定文章 URL（BAIDU_MANUAL_URLS）。
 - 单次推送硬上限默认 9 条（可在 1~9 之间调整），给手动提交留出余量，防止撞破每日 10 条上限。
+- 兼容细节：site 参数必须按后台示例原样拼接，绝不能做 URL 编码（否则百度报 site init fail）；
+  若整批推送遇 over quota（条数超过剩余额度会被整批拒绝），自动降级为逐条推送吃满剩余额度。
 - 任何失败（无 Secret、超额、超时、HTTP 错误等）都只打印告警并以退出码 0 结束，绝不影响网站部署。
 - 所有日志输出统一脱敏，绝不把 token 明文打印到 GitHub Actions 日志。
 """
@@ -138,41 +140,81 @@ def main():
             print("  -", u)
         return
 
-    query = urllib.parse.urlencode({"site": SITE_URL, "token": token})
-    req_url = f"{endpoint}?{query}"
-    body = ("\n".join(url_list)).encode("utf-8")
-    req = urllib.request.Request(
-        req_url,
-        data=body,
-        headers={"Content-Type": "text/plain; charset=utf-8"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            code = resp.getcode()
-            raw = resp.read().decode("utf-8", errors="replace")
-        safe_raw = redact(raw, token)
+    # 注意：百度普通收录接口的 site 参数不能 URL 编码（编码成 https%3A%2F%2F 会报 site init fail），
+    # 必须按后台示例原样拼接；token 限定字母数字，避免异常字符注入额外查询参数。
+    if not re.fullmatch(r"[A-Za-z0-9]+", token):
+        print("[BaiduPush] Secrets BAIDU_PUSH_TOKEN 含非字母数字字符，已跳过推送（不影响网站部署）。")
+        return
+
+    base_url = f"{endpoint}?site={SITE_URL}&token={token}"
+
+    def send_once(urls_to_send):
+        """POST 一批 URL，返回 (data_or_none, raw_or_err, code_or_0)。"""
+        body = ("\n".join(urls_to_send)).encode("utf-8")
+        req = urllib.request.Request(
+            base_url,
+            data=body,
+            headers={"Content-Type": "text/plain; charset=utf-8"},
+            method="POST",
+        )
         try:
-            data = json.loads(raw)
-        except Exception:
-            data = None
-        if code == 200 and isinstance(data, dict) and "success" in data and "error" not in data:
-            ok_cnt = data.get("success")
-            remain = data.get("remain", "未知")
-            print(f"[BaiduPush] 推送完成：本次提交 {len(url_list)} 个文章 URL，成功 {ok_cnt} 条，今日剩余额度 {remain}（HTTP 200）。")
-            if isinstance(remain, int) and remain == 0:
-                print("[BaiduPush] 提示：今日百度推送额度已用完，后续推送若遇超额只会告警，不影响网站正常更新。")
-        else:
-            print(f"[BaiduPush] 百度返回非预期结果（仅告警不影响网站）：HTTP {code}，回执 {safe_raw[:300]}", file=sys.stderr)
-    except urllib.error.HTTPError as exc:
-        try:
-            err_body = exc.read().decode("utf-8", errors="replace")
-        except Exception:
-            err_body = ""
-        detail = redact(err_body, token)[:300] if err_body else str(exc.reason)
-        print(f"[BaiduPush] 百度返回 HTTP 错误（仅告警不影响网站）：HTTP {exc.code}，回执 {detail}", file=sys.stderr)
-    except Exception as exc:
-        print(f"[BaiduPush] 推送失败（仅告警不影响网站部署）：{redact(exc, token)}", file=sys.stderr)
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                code = resp.getcode()
+                raw = resp.read().decode("utf-8", errors="replace")
+            try:
+                data = json.loads(raw)
+            except Exception:
+                data = None
+            if code == 200 and isinstance(data, dict) and "success" in data and "error" not in data:
+                return data, raw, code
+            return None, raw, code
+        except urllib.error.HTTPError as exc:
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace")
+            except Exception:
+                err_body = ""
+            return None, (err_body if err_body else str(exc.reason)), exc.code
+        except Exception as exc:
+            return None, str(exc), 0
+
+    # 先试整批推送（常规情况一次搞定）
+    data, raw, code = send_once(url_list)
+    safe_raw = redact(raw, token)
+    if data is not None:
+        ok_cnt = data.get("success")
+        remain = data.get("remain", "未知")
+        print(f"[BaiduPush] 推送完成：本次提交 {len(url_list)} 个文章 URL，成功 {ok_cnt} 条，今日剩余额度 {remain}（HTTP {code}）。")
+        if isinstance(remain, int) and remain == 0:
+            print("[BaiduPush] 提示：今日百度推送额度已用完，后续推送若遇超额只会告警，不影响网站正常更新。")
+        return
+
+    # 若因「剩余配额不够整批」被拒（百度会整批拒绝、1 条不推），自动降级为逐条推送吃满碎片额度
+    if "over quota" in safe_raw:
+        print(f"[BaiduPush] 剩余配额不足一次推完 {len(url_list)} 条，自动改为逐条推送以用满今日剩余额度……")
+        total_ok = 0
+        last_remain = "未知"
+        pushed_ok_urls = set()
+        for u in url_list:
+            d1, raw1, code1 = send_once([u])
+            s_raw1 = redact(raw1, token)
+            if d1 is not None:
+                n_ok = d1.get("success", 0) or 0
+                total_ok += n_ok
+                last_remain = d1.get("remain", last_remain)
+                if n_ok:
+                    pushed_ok_urls.add(u)
+            elif "over quota" in s_raw1:
+                skipped = [x for x in url_list if x not in pushed_ok_urls]
+                print(f"[BaiduPush] 今日剩余配额已用完（remain=0），其余 {len(skipped)} 条本次不再重试。")
+                break
+            else:
+                print(f"[BaiduPush] 单条推送未成功（仅告警继续）：HTTP {code1}，回执 {s_raw1[:200]}", file=sys.stderr)
+        print(f"[BaiduPush] 逐条推送汇总：本次目标 {len(url_list)} 条，成功 {total_ok} 条，今日最后剩余额度 {last_remain}（其余未推部分不影响线上访问，IndexNow 已同步推 Bing）。")
+        return
+
+    # 其他错误：只告警不影响部署；对常见 site init fail 给出明确排查提示
+    extra_hint = "（提示：请检查 site 参数是否被 URL 编码，或 Secret 密钥是否与站点匹配）" if "site init fail" in safe_raw else ""
+    print(f"[BaiduPush] 百度返回非预期结果（仅告警不影响网站）：HTTP {code}，回执 {safe_raw[:300]}{extra_hint}", file=sys.stderr)
 
 
 if __name__ == "__main__":
