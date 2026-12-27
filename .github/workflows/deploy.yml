@@ -26,6 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0
 
       - name: Install Hugo CLI (extended)
         run: |
@@ -55,3 +56,13 @@ jobs:
         run: |
           rsync -azc --delete -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes" \
             public/ "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/blog/"
+
+      - name: Notify Bing via IndexNow
+        # 网站文件已 rsync 上线后才通知搜索引擎；推送失败不影响部署结果
+        if: success()
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: 843598798e3044f9aa5dd952b708d19b
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.event.after }}
+        run: python3 scripts/indexnow_push.py
