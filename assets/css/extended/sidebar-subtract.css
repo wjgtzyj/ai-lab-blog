@@ -1,0 +1,12 @@
+/* 首页侧栏减法（2026-12-27）：搜索框去掉外层卡片包装，保留输入条本身与全部功能，
+   避免与作者卡、栏目卡「白卡摞白卡」。
+   仅限桌面与平板（>=701px）首页侧栏；手机端与文章页侧栏规则保持原样。
+   独立文件自动由 PaperMod 打包进 extended CSS（文件名排在 search.css 之后），可整文件独立回滚。 */
+@media screen and (min-width: 701px) {
+    .sidebar.side-mode-home .side-card.side-search {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+}

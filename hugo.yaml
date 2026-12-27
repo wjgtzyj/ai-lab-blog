@@ -79,14 +79,9 @@ params:
     authorName: "耕夫"
     about: "一个爱折腾的中年普通上班族。学点 AI，打理数字生活，偶尔翻翻史书。"
     motto: "好不好用，得自己下地试试。"
-  # 侧栏「试验记录」导读（手工维护 1~2 条即可；模板会自动检查文章存在才显示，绝不放内部进度编号）
-  experimentNotes:
-    - slug: "20261225-auto-backup-missing"
-      title: "自动备份真的每天都在跑吗？"
-      note: "周检复盘，部分项目仍待验证"
-    - slug: "20261225-ai-tools-subtraction"
-      title: "工具做减法，省下时间了吗？"
-      note: "阶段性记录与取舍"
+  # 侧栏「试验记录」导读（可选）：留空 [] 时整张卡片自动隐藏，避免与主推、最近更新重复。
+  # 有新核对结果时优先直接写进对应文章正文的更新段落；确需侧栏提醒时再手工加回 1 条配置。
+  experimentNotes: []
   search:
     fields: ["title", "tags", "content", "summary"]
     limit: 20
