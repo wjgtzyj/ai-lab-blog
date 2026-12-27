@@ -49,6 +49,7 @@
 
   <footer class="post-footer">
     {{- /* 标签胶囊已按 2026-12-27/28 减法拍板移除；front matter tags 保留供站内搜索索引使用 */}}
+    {{- partial "related_posts.html" . }}
     {{- if (.Param "ShowPostNavLinks") }}
     {{- partial "post_nav_links.html" . }}
     {{- end }}

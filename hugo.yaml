@@ -23,9 +23,9 @@ outputs:
 params:
   # 首页浏览器标签标题（仅首页使用；文章、分类页标题格式不变）
   homeTitle: "数字试验田｜耕夫的 AI 实践、数字生活与读史随笔"
-  # 首页耕夫推荐：默认只主推第 1 篇（featuredExtra: false），避免与下方「最近更新」文章列表重复。
+  # 首页耕夫推荐：默认只主推第 1 篇（featuredExtra: false），同时展示三栏目各一篇代表作，下方「最近更新」自动去重。
   # 以后文章多了想恢复「1 篇主推 + 2 篇补充链接」，把 featuredExtra 改成 true 即可。
-  featuredExtra: false
+  featuredExtra: true
   featuredPicks:
     - slug: "20261225-auto-backup-missing"
       reason: "设好自动备份不等于真的在跑：两台设备悄悄断档的复盘，花三分钟给你的备份做个体检。"

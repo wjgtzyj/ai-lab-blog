@@ -1,0 +1,48 @@
+{{- /* B5 相关阅读：1 篇同栏目最新文章 + 1 篇跨栏目精选代表作（优先读史/精选倒序取未选篇），不足 2 篇按全站最新补足 */ -}}
+{{- $cur := . -}}
+{{- $curCat := "" -}}
+{{- with $cur.Params.categories -}}{{- $curCat = index . 0 -}}{{- end -}}
+{{- $all := where site.RegularPages "Section" "posts" -}}
+{{- $picked := slice -}}
+{{- if ne $curCat "" -}}
+  {{- range $all -}}
+    {{- $cats := .Params.categories | default (slice) -}}
+    {{- if and (eq (len $picked) 0) (ne .RelPermalink $cur.RelPermalink) (in $cats $curCat) -}}
+      {{- $picked = $picked | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with site.Params.featuredPicks -}}
+  {{- range $pick := (collections.Reverse .) -}}
+    {{- if lt (len $picked) 2 -}}
+      {{- with site.GetPage (printf "/posts/%s" $pick.slug) -}}
+        {{- $cand := . -}}
+        {{- $dup := false -}}
+        {{- if eq $cand.RelPermalink $cur.RelPermalink }}{{ $dup = true }}{{ end -}}
+        {{- range $picked }}{{ if eq .RelPermalink $cand.RelPermalink }}{{ $dup = true }}{{ end }}{{ end -}}
+        {{- if not $dup }}{{ $picked = $picked | append $cand }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if lt (len $picked) 2 -}}
+  {{- range $all -}}
+    {{- if lt (len $picked) 2 -}}
+      {{- $cand := . -}}
+      {{- $dup := false -}}
+      {{- if eq $cand.RelPermalink $cur.RelPermalink }}{{ $dup = true }}{{ end -}}
+      {{- range $picked }}{{ if eq .RelPermalink $cand.RelPermalink }}{{ $dup = true }}{{ end }}{{ end -}}
+      {{- if not $dup }}{{ $picked = $picked | append $cand }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $cur.IsPage (gt (len $picked) 0) -}}
+<aside class="related-posts" aria-label="相关阅读" style="margin: 2.2rem 0 1.2rem; padding: 1rem 1.25rem; border: 1px solid rgba(47, 143, 91, 0.28); border-radius: 10px; background: rgba(47, 143, 91, 0.05);">
+  <h2 style="font-size: 1.05rem; margin: 0 0 0.5rem; font-weight: 600;">相关阅读</h2>
+  <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.9;">
+    {{- range $picked }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</aside>
+{{- end -}}
