@@ -128,6 +128,10 @@ menu:
       name: 关于
       url: /about/
       weight: 30
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 40
 
 markup:
   goldmark:
