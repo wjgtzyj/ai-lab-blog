@@ -1,0 +1,94 @@
+{{- define "main" }}
+
+<header class="page-header">
+    <h1>{{- (printf "%s&nbsp;" .Title ) | htmlUnescape -}}
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+    </h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description }}
+    </div>
+    {{- end }}
+</header>
+
+<div id="searchbox" class="searchbox">
+    <input id="searchInput" disabled placeholder="输入关键词，即时显示站内文章"
+        aria-label="站内文章搜索" type="search" autocomplete="off" maxlength="64">
+    <ul id="searchResults" class="searchResults" aria-label="站内搜索结果"></ul>
+</div>
+<p class="post-meta">输入即显示站内文章结果；按 Esc 清空关键词。</p>
+
+<script>
+(function () {
+    var input = document.getElementById('searchInput');
+    if (!input) return;
+    var searchPath = {{ "/search/" | relURL | jsonify | safeJS }};
+
+    function getUrlQuery() {
+        var q = new URLSearchParams(window.location.search).get('q');
+        return (q || '').trim();
+    }
+
+    function setValueAndSearch(val) {
+        if (input.value === val && val !== '') return;
+        input.value = val;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    // 主题 fastsearch.js 就绪标志是解除 input.disabled；无论直接打开还是 PJAX 进入都等它就绪后填词
+    var tries = 0;
+    function trySyncFromUrl() {
+        if (!document.body.contains(input)) return;
+        if (input.disabled) {
+            tries += 1;
+            if (tries < 100) setTimeout(trySyncFromUrl, 60);
+            return;
+        }
+        var q = getUrlQuery();
+        if (q) setValueAndSearch(q);
+    }
+    trySyncFromUrl();
+
+    if (input.getAttribute('data-q-bridge') !== '1') {
+        input.setAttribute('data-q-bridge', '1');
+        // 打字时用 replaceState 同步 ?q= 到地址栏，不增加后退历史
+        input.addEventListener('input', function () {
+            if (window.location.pathname.replace(/\/+$/, '') !== searchPath.replace(/\/+$/, '')) return;
+            var q = input.value.trim();
+            var next = searchPath + (q ? '?q=' + encodeURIComponent(q) : '');
+            if (window.location.pathname + window.location.search !== next) {
+                try { history.replaceState(history.state, '', next); } catch (e) {}
+            }
+        });
+        // 搜索页实时出结果，回车留在本页，绝不跳外部搜索引擎
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') e.preventDefault();
+            if (e.key === 'Escape') {
+                // 主题 fastsearch.js 清空 input.value 不会触发 input 事件；
+                // 等它清空完成后同步去掉地址栏 ?q=，避免刷新后又恢复旧词
+                setTimeout(function () {
+                    if (!document.body.contains(input)) return;
+                    if (window.location.pathname.replace(/\/+$/, '') !== searchPath.replace(/\/+$/, '')) return;
+                    var q = input.value.trim();
+                    var next = searchPath + (q ? '?q=' + encodeURIComponent(q) : '');
+                    if (window.location.pathname + window.location.search !== next) {
+                        try { history.replaceState(history.state, '', next); } catch (err) {}
+                    }
+                }, 0);
+            }
+        });
+    }
+
+    // 在搜索页内用浏览器前进/后退切换不同的 ?q= 时同步输入框，不整页重载
+    window.addEventListener('popstate', function () {
+        if (!document.body.contains(input)) return;
+        if (window.location.pathname.replace(/\/+$/, '') !== searchPath.replace(/\/+$/, '')) return;
+        if (!input.disabled) setValueAndSearch(getUrlQuery());
+    });
+})();
+</script>
+{{- end }}{{/* end main */ -}}

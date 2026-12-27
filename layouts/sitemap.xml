@@ -5,7 +5,7 @@
        这些页面同时在 head 里加了 noindex。栏目页、文章页照常收录。 */ -}}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Pages }}
-  {{- if not (and (in (slice "term" "taxonomy") .Kind) (eq .Section "tags")) }}
+  {{- if and (not (and (in (slice "term" "taxonomy") .Kind) (eq .Section "tags"))) (ne .Layout "search") }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}

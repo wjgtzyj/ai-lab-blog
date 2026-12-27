@@ -1,7 +1,10 @@
 ---
 title: "关于我"
 url: "/about/"
-summary: "about"
+description: "关于《数字试验田》：一个普通上班族用大白话记录学习 AI、管理家庭数字资产、搭建个人数字生活的过程与心得。"
+summary: "关于《数字试验田》与耕夫：记录 AI 实践、家庭数字中心、折腾踩坑和读史随笔的小站说明。"
+hiddenInRss: true
+searchHidden: true
 ShowToc: false
 ShowBreadCrumbs: false
 comments: false

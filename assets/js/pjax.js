@@ -8,6 +8,36 @@
   var main = layout.querySelector('.main');
   var sidebar = layout.querySelector('.sidebar');
   var loading = false;
+  var currentMainPathname = location.pathname;
+
+  // 离开当前页面前，把当前滚动位置写进这条历史记录的 state，供跨页后退/前进恢复位置
+  function saveCurrentScroll() {
+    try {
+      var st = (history.state && typeof history.state === 'object') ? history.state : {};
+      var next = {};
+      for (var k in st) {
+        if (Object.prototype.hasOwnProperty.call(st, k)) next[k] = st[k];
+      }
+      next.pjaxY = window.scrollY;
+      history.replaceState(next, '', location.href);
+    } catch (err) {}
+  }
+
+  function scrollWindowTo(y) {
+    try {
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+    } catch (e) {
+      window.scrollTo(0, y);
+    }
+  }
+
+  function scrollElementTo(el) {
+    try {
+      el.scrollIntoView({ behavior: 'instant', block: 'start' });
+    } catch (e) {
+      el.scrollIntoView();
+    }
+  }
 
   function hydrateEmails(root) {
     root.querySelectorAll('a.js-email').forEach(function (a) {
@@ -53,22 +83,31 @@
     document.documentElement.classList.toggle('pjax-loading', on);
   }
 
+  function normalizeMenuPath(p) {
+    if (!p) return '/';
+    return p.length > 1 ? p.replace(/\/+$/, '') : '/';
+  }
+
   function updateHeaderActive(url) {
+    var targetPath = normalizeMenuPath(url.pathname);
     document.querySelectorAll('.header .menu a[href]').forEach(function (a) {
       var aurl;
       try { aurl = new URL(a.href, location.href); } catch (e) { return; }
-      var active = aurl.pathname === url.pathname ||
-        (aurl.pathname !== '/' && url.pathname.indexOf(aurl.pathname) === 0);
-      a.classList.toggle('active', active);
+      // 与 header.html 服务端规则一致：精确匹配当前路径，active 放在内部 <span> 上
+      var active = aurl.origin === location.origin && normalizeMenuPath(aurl.pathname) === targetPath;
+      var span = a.querySelector('span');
+      if (span) {
+        span.classList.toggle('active', active);
+        a.classList.remove('active');
+      } else {
+        a.classList.toggle('active', active);
+      }
     });
   }
 
   function runScripts(container, newDoc) {
     // 按页面里原来的先后顺序挨个执行：外链脚本要等它加载、执行完，
     // 再跑排在后面的内联脚本。
-    // （2026-12-26 修：原来是把脚本一个个塞回页面就完事，内联脚本会抢在外链脚本
-    //   加载完之前执行。文章页的 Artalk 初始化一看 `typeof Artalk === 'undefined'`
-    //   就直接 return，于是第一次通过 PJAX 点进文章时不出现留言框，刷新才正常。）
     var chain = Promise.resolve();
 
     container.querySelectorAll('script').forEach(function (oldScript) {
@@ -107,12 +146,19 @@
     });
   }
 
-  async function load(url, push) {
+  async function load(url, push, popState) {
     if (loading) return;
     loading = true;
     setLoading(true);
 
     try {
+      var savedY = null;
+      if (push) {
+        saveCurrentScroll();
+      } else if (popState && typeof popState.pjaxY === 'number') {
+        savedY = popState.pjaxY;
+      }
+
       var res = await fetch(url.href, { headers: { 'X-PJAX': 'true' } });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var html = await res.text();
@@ -149,8 +195,33 @@
       runScripts(main, doc);
 
       if (push) history.pushState({ pjax: true }, '', url.href);
+      currentMainPathname = url.pathname;
       updateHeaderActive(url);
-      window.scrollTo(0, 0);
+
+      var hashId = '';
+      if (url.hash) {
+        try { hashId = decodeURIComponent(url.hash.slice(1)); } catch (e) { hashId = url.hash.slice(1); }
+      }
+
+      function restoreScroll() {
+        if (!push && savedY !== null) {
+          scrollWindowTo(savedY);
+          return;
+        }
+        if (hashId) {
+          var targetEl = document.getElementById(hashId);
+          if (targetEl) {
+            scrollElementTo(targetEl);
+            return;
+          }
+        }
+        scrollWindowTo(0);
+      }
+
+      restoreScroll();
+      requestAnimationFrame(function () {
+        requestAnimationFrame(restoreScroll);
+      });
       document.dispatchEvent(new CustomEvent('pjax:loaded'));
     } catch (err) {
       window.location.href = url.href;
@@ -191,6 +262,7 @@
     var target = document.getElementById(decoded);
     if (!target) return;
 
+    saveCurrentScroll();
     e.preventDefault();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       target.scrollIntoView();
@@ -201,15 +273,69 @@
       target.setAttribute('tabindex', '-1');
     }
     target.focus({ preventScroll: true });
+    var baseUrl = location.pathname + location.search;
     if (decoded === 'top') {
-      history.replaceState(null, null, ' ');
+      history.replaceState({ pjax: true, pjaxY: 0 }, '', baseUrl);
     } else {
-      history.pushState(null, null, '#' + id);
+      history.pushState({ pjax: true }, '', baseUrl + '#' + id);
     }
   });
 
-  window.addEventListener('popstate', function () {
-    load(new URL(location.href), false);
+  window.addEventListener('popstate', function (e) {
+    // 同页（pathname 未变，只是目录 hash 或搜索页 ?q= 变化）：
+    // 不拉取 HTML、不替换正文 DOM、不改滚动，交给浏览器原生同文档历史滚动恢复。
+    // 这样评论区、正在播放的音乐与视口位置都原样保留。
+    if (location.pathname === currentMainPathname) {
+      return;
+    }
+    // 跨页后退/前进：走 PJAX 加载，并恢复该历史条目离开时的滚动位置（优先于 URL hash）
+    load(new URL(location.href), false, e.state);
+  });
+
+  // 统一站内搜索表单提交：侧栏 #sideSearchForm 与 404 页 #nfSearch 共用。
+  // 白名单严格限定这两个表单 id，绝不拦截评论等其他任何表单。
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.matches || !form.matches('form#sideSearchForm, form#nfSearch')) return;
+    e.preventDefault();
+
+    var input = form.querySelector('input[name="q"]');
+    var query = input ? input.value.trim() : '';
+    if (!query) {
+      if (input) input.focus();
+      return;
+    }
+
+    var actionUrl;
+    try {
+      actionUrl = new URL(form.getAttribute('action') || '/search/', location.href);
+    } catch (err) {
+      actionUrl = new URL('/search/', location.href);
+    }
+    var targetUrl = new URL(actionUrl.pathname, location.origin);
+    targetUrl.searchParams.set('q', query);
+
+    // 已经停留在搜索页：直接把关键词交给本页搜索框，由搜索页桥接同步地址栏，不重拉页面
+    if (location.pathname.replace(/\/+$/, '') === targetUrl.pathname.replace(/\/+$/, '')) {
+      var searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        var tries = 0;
+        function fillLocal() {
+          if (!document.body.contains(searchInput)) return;
+          tries += 1;
+          searchInput.value = query;
+          if (!searchInput.disabled) {
+            searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+          } else if (tries < 100) {
+            setTimeout(fillLocal, 60);
+          }
+        }
+        fillLocal();
+        return;
+      }
+    }
+
+    load(targetUrl, true);
   });
 
   hydrateEmails(document);
