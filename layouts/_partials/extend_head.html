@@ -11,20 +11,25 @@
 {{- /* 标签详情页的 noindex 由 content/tags/_index.md 里的 cascade 控制，
      主题会自动输出 <meta name="robots" content="noindex, nofollow">，这里不用再写一遍。 */ -}}
 
-{{- /* 百度统计（hugo.yaml → params.baiduAnalyticsId）；PJAX 切页时补一次 pageview */ -}}
+{{- /* 百度统计（hugo.yaml → params.baiduAnalyticsId）；仅在正式域名加载，避免本地预览污染数据；PJAX 切页时补一次 pageview */ -}}
 {{- with site.Params.baiduAnalyticsId }}
 <script>
-var _hmt = _hmt || [];
 (function () {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?{{ . | safeJS }}";
-  hm.async = true;
-  var s = document.getElementsByTagName("script")[0];
-  s.parentNode.insertBefore(hm, s);
-})();
-document.addEventListener("pjax:loaded", function () {
+  var allowedHosts = { "blog.lckrzyj.top": true, "www.blog.lckrzyj.top": true };
+  if (!allowedHosts[window.location.hostname]) return;
+
   window._hmt = window._hmt || [];
-  window._hmt.push(["_trackPageview", location.pathname + location.search]);
-});
+  (function () {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?{{ . | safeJS }}";
+    hm.async = true;
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+  })();
+  document.addEventListener("pjax:loaded", function () {
+    window._hmt = window._hmt || [];
+    window._hmt.push(["_trackPageview", location.pathname + location.search]);
+  });
+})();
 </script>
 {{- end }}

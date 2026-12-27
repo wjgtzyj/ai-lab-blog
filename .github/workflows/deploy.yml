@@ -4,6 +4,11 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      baidu_urls:
+        description: "可选：手动推送给百度的文章URL（英文逗号分隔；留空则只推本次变更文章，无变更则不推）"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -66,3 +71,14 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.event.after }}
         run: python3 scripts/indexnow_push.py
+
+      - name: Notify Baidu via link submit API
+        # 普通收录增量推送：只推本次变更的文章，单次最多 9 条；密钥放 Secrets，失败/超额不影响部署
+        if: success()
+        continue-on-error: true
+        env:
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.event.after }}
+          BAIDU_MANUAL_URLS: ${{ inputs.baidu_urls }}
+        run: python3 scripts/baidu_push.py
