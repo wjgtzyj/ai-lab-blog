@@ -66,7 +66,7 @@
     var content = document.querySelector('.post-single .post-content');
     if (!content || document.querySelector('.post-share')) return;
 
-    var url = location.href;
+    var url = location.origin + location.pathname; // 分享不带查询参数，给朋友干净的网址
     var titleEl = document.querySelector('.post-single .post-title') || document.querySelector('h1');
     var title = (titleEl ? titleEl.textContent : document.title).trim();
 
@@ -78,7 +78,9 @@
     label.textContent = '分享这篇：';
     box.appendChild(label);
 
-    // 手机等支持系统原生分享的浏览器：提供「📤 分享」一键调起系统分享面板（直达微信/QQ等）
+    // 分享智能二选一：
+    // 1) 支持系统原生分享的浏览器（手机、Win11 等）：只显示「📤 分享」，系统面板内已含微信、微博、复制链接与二维码；
+    // 2) 不支持系统分享的浏览器（如部分桌面浏览器）：只显示「🔗 复制链接」兜底，保证任何访客都能一键复制链接。
     if (typeof navigator.share === 'function') {
       var shareBtn = document.createElement('button');
       shareBtn.type = 'button';
@@ -87,33 +89,29 @@
       shareBtn.addEventListener('click', function () {
         navigator.share({ title: title, text: title, url: url }).catch(function (err) {
           if (err && err.name === 'AbortError') return; // 用户自己取消分享，不弹提示打扰
-          showToast('系统分享未打开，可点「复制链接」粘贴到微信或聊天窗口');
+          // 系统分享面板异常未打开时，直接帮用户把链接复制好兜底
+          copyWithFeedback(
+            url,
+            '系统分享未打开，链接已为你复制，可直接粘贴发送',
+            '系统分享未打开，请手动复制地址栏链接'
+          );
         });
       });
       box.appendChild(shareBtn);
+    } else {
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'share-btn share-btn-primary';
+      copyBtn.textContent = '🔗 复制链接';
+      copyBtn.addEventListener('click', function () {
+        copyWithFeedback(
+          url,
+          '链接已复制，可以粘贴到微信、微博或聊天窗口',
+          '自动复制没成功，请手动复制地址栏里的链接'
+        );
+      });
+      box.appendChild(copyBtn);
     }
-
-    var copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.className = 'share-btn';
-    copyBtn.textContent = '🔗 复制链接';
-    copyBtn.addEventListener('click', function () {
-      copyWithFeedback(
-        url,
-        '链接已复制，可以粘贴到微信、微博或聊天窗口',
-        '自动复制没成功，请手动复制地址栏里的链接'
-      );
-    });
-    box.appendChild(copyBtn);
-
-    var weibo = document.createElement('a');
-    weibo.className = 'share-btn share-btn-secondary';
-    weibo.target = '_blank';
-    weibo.rel = 'noopener noreferrer';
-    weibo.textContent = '微博';
-    weibo.href = 'https://service.weibo.com/share/share.php?url=' + encodeURIComponent(url) +
-      '&title=' + encodeURIComponent(title);
-    box.appendChild(weibo);
 
     content.parentNode.insertBefore(box, content.nextSibling);
   }
