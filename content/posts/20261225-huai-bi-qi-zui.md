@@ -12,7 +12,7 @@ TocOpen: false
 
 *——璧在何处，罪从何来*
 
-![20261225_huai-bi-qi-zui_cover](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_cover.jpg)
+![水墨插画：木案上的古籍与青绿玉璧，背景是云雾远山](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_cover.jpg)
 
 这句话的出处，在《左传·桓公十年》。
 
@@ -32,7 +32,7 @@ TocOpen: false
 
 ## 壹 虞叔献玉：一块璧，照出无底的贪
 
-![20261225_huai-bi-qi-zui_01](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_01.jpg)
+![水墨插画：台阶下一人手捧装有玉璧的木盒，阶上殿宇立于云雾中](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_01.jpg)
 
 这则故事最容易被读浅的地方，是把它读成“破财免灾”四个字。
 
@@ -52,7 +52,7 @@ TocOpen: false
 
 ## 贰 石崇斗富：满堂金银，买不来一个“不”字
 
-![20261225_huai-bi-qi-zui_02](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_02.jpg)
+![古风插画：华美厅堂的长案上摆着红珊瑚树、锦缎与铜器，烛光映照](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_02.jpg)
 
 西晋石崇，富可敌国。与国舅王恺斗富，王恺以饴糖洗锅，他便以蜡烛作柴；王恺张起四十里紫丝布步障，他便铺出五十里锦缎。晋武帝赐给王恺一株二尺来高的珊瑚树，王恺拿来炫耀，石崇抡起铁如意，随手击碎，再命人搬出六七株三四尺高的，任他挑选。王恺惘然自失。
 
@@ -74,7 +74,7 @@ TocOpen: false
 
 ## 叁 和氏之璧：识玉者少，觊玉者多
 
-![20261225_huai-bi-qi-zui_03](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_03.jpg)
+![水墨插画：溪边山石上一位白发老者双手捧着璞玉端详，远处青山云雾](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_03.jpg)
 
 再看这块璧本身的一生。
 
@@ -96,7 +96,7 @@ TocOpen: false
 
 ## 肆 古人的解法：藏、散、拒与守
 
-![20261225_huai-bi-qi-zui_04](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_04.jpg)
+![水墨插画：江畔老树下一叶扁舟泛于水面，远处飞鸟与青山相映](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_04.jpg)
 
 如果史书里尽是怀璧者的惨叫，这句古谚便只剩警世，没有出路。好在古人也留下了几条路。
 
@@ -118,7 +118,7 @@ TocOpen: false
 
 ## 伍 今日之璧
 
-![20261225_huai-bi-qi-zui_05](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_05.jpg)
+![水彩插画：清晨田野小路旁的草丛里落着一枚玉璧，草叶带着露珠](/images/posts/20261225-huai-bi-qi-zui/20261225_huai-bi-qi-zui_05.jpg)
 
 两千年过去，玉璧换成了别的东西。
 
