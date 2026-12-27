@@ -48,7 +48,7 @@
       var email = u + '@' + d;
       a.href = 'mailto:' + email;
       // 页面上不显示邮箱地址本身（少招垃圾邮件），鼠标悬停时提示里能看到
-      a.textContent = '点此写邮件';
+      a.textContent = a.getAttribute('data-label') || '点此写邮件';
       a.title = '发邮件联系：' + email;
       a.setAttribute('data-ready', '1');
     });

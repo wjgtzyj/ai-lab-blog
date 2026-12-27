@@ -3,7 +3,7 @@ title: "极空间上用 Docker 装 OpenList：把四个网盘收进一个入口"
 date: 2026-12-21T21:30:00+08:00
 draft: false
 tags: ["NAS", "极空间", "Docker", "OpenList"]
-categories: ["家庭数字中心"]
+categories: ["数字生活"]
 summary: "网盘太多、文件太散？在极空间 NAS 上装一个 OpenList，把百度、夸克、天翼、谷歌四个网盘收到同一个网页里。"
 description: "极空间 T2S 上用 Docker 部署 OpenList 的完整过程：拉镜像、映射端口、添加存储、踩坑记录。"
 ShowToc: true

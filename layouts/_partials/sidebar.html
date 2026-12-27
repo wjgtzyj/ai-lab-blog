@@ -1,6 +1,8 @@
 {{- $avatar := resources.Get "images/avatar.jpg" }}
 {{- $avatarURL := "" }}
 {{- with $avatar }}{{ $avatarURL = (.Resize "240x240").RelPermalink }}{{ end }}
+{{- $miniAvatarURL := "" }}
+{{- with $avatar }}{{ $miniAvatarURL = (.Resize "112x112").RelPermalink }}{{ end }}
 {{- $current := .RelPermalink }}
 {{- $activeCats := slice }}
 {{- if and (eq .Kind "page") (eq .Section "posts") }}
@@ -8,22 +10,55 @@
     {{- $activeCats = $activeCats | append .RelPermalink }}
   {{- end }}
 {{- end }}
-<aside class="sidebar" aria-label="侧边栏">
+{{- $isPost := and (eq .Kind "page") (eq .Section "posts") }}
+{{- $tocHTML := .TableOfContents }}
+{{- $hasSideToc := and $isPost (.Param "ShowToc") (strings.Contains $tocHTML "<li") }}
+{{- $mode := "default" }}
+{{- if $hasSideToc }}
+  {{- $mode = "article" }}
+{{- else if .IsHome }}
+  {{- $mode = "home" }}
+{{- else if eq .RelPermalink "/about/" }}
+  {{- $mode = "about" }}
+{{- else if eq .Layout "search" }}
+  {{- $mode = "search" }}
+{{- end }}
+{{- $authorName := site.Params.sidebar.authorName | default "耕夫" }}
+{{- $motto := site.Params.sidebar.motto | default "好不好用，得自己下地试试。" }}
+<aside class="sidebar side-mode-{{ $mode }}" aria-label="侧边栏">
+  {{- /* 完整耕夫作者卡：首页与常规列表/归档页显示 */}}
+  {{- if or (eq $mode "home") (eq $mode "default") }}
   <section class="side-card side-profile">
     {{- with $avatarURL }}
     <a href="{{ site.Home.RelPermalink }}" class="side-avatar-link" aria-label="回到首页">
       <img class="side-avatar" src="{{ . }}" alt="稻田里捧着秧苗的小机器人头像" width="96" height="96" loading="lazy">
     </a>
     {{- end }}
-    <div class="side-brand"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></div>
+    <div class="side-brand"><a href="{{ "/about/" | relURL }}">{{ $authorName }}</a></div>
     <p class="side-about">{{ site.Params.sidebar.about | default site.Params.description }}</p>
-    {{- with site.Params.contact.email }}
-    {{- $parts := split . "@" }}
-    {{- /* 页面上不直接写出邮箱地址（少招垃圾邮件），点一下由脚本拼出 mailto */}}
-    <p class="side-contact">📮 <a class="js-email" href="mailto:{{ . }}" data-u="{{ index $parts 0 }}" data-d="{{ index $parts 1 }}" rel="nofollow">点此写邮件</a></p>
-    {{- end }}
+    {{- if $motto }}<p class="side-motto">{{ $motto }}</p>{{- end }}
+    <div class="side-links">
+      <a href="{{ "/about/" | relURL }}">关于我</a>
+      <span class="side-links-sep" aria-hidden="true">·</span>
+      {{- with site.Params.contact.email }}
+      {{- $parts := split . "@" }}
+      <a class="js-email" data-label="写邮件" href="mailto:{{ . }}" data-u="{{ index $parts 0 }}" data-d="{{ index $parts 1 }}" rel="nofollow">写邮件</a>
+      {{- end }}
+      <span class="side-links-sep" aria-hidden="true">·</span>
+      <a href="{{ "index.xml" | relURL }}" title="RSS 订阅" rel="alternate" type="application/rss+xml">RSS</a>
+    </div>
   </section>
+  {{- end }}
 
+  {{- /* 长文章页：常驻可点的本文目录卡（id 改为 SideTableOfContents，避免与正文目录 id 重复） */}}
+  {{- if $hasSideToc }}
+  <section class="side-card side-toc-card" aria-label="本文目录">
+    <h3 class="side-title">📖 本文目录</h3>
+    <nav class="side-toc">{{ replace $tocHTML "TableOfContents" "SideTableOfContents" | safeHTML }}</nav>
+  </section>
+  {{- end }}
+
+  {{- /* 侧栏搜索卡：所有页面都照常输出（手机端唯一显示的侧栏卡片）；关于页/搜索页/长文页在桌面宽屏下用 CSS 隐藏以避免重复 */}}
   <section class="side-card side-search" id="side-search" aria-label="站内搜索">
     <form id="sideSearchForm" action="{{ "/search.html" | relURL }}" method="get">
       <div class="side-search-box">
@@ -36,14 +71,67 @@
     </form>
   </section>
 
+  {{- /* 分类卡（带篇数计数）：长文页桌面侧栏让位给目录，其他页面保留 */}}
+  {{- if ne $mode "article" }}
   <nav class="side-card side-nav" aria-label="栏目分类导航">
     <h3 class="side-title">🌱 栏目分类</h3>
     <ul>
       {{- range (where (where site.Pages "Kind" "term") "Section" "categories").ByWeight }}
       {{- if gt (len .Pages) 0 }}
-      <li><a href="{{ .RelPermalink }}" class="{{ if or (eq $current .RelPermalink) (in $activeCats .RelPermalink) }}active{{ end }}">{{ .LinkTitle }}</a></li>
+      <li><a href="{{ .RelPermalink }}" class="{{ if or (eq $current .RelPermalink) (in $activeCats .RelPermalink) }}active{{ end }}"><span class="side-cat-name">{{ .LinkTitle }}</span><span class="side-cat-count">{{ len .Pages }}</span></a></li>
       {{- end }}
       {{- end }}
     </ul>
   </nav>
+  {{- end }}
+
+  {{- /* 试验记录卡：仅首页显示，只链接已公开文章（slug 对应的页面不存在时自动跳过该条，不留死链） */}}
+  {{- if eq $mode "home" }}
+    {{- $expItems := slice }}
+    {{- range $item := site.Params.experimentNotes }}
+      {{- with site.GetPage (printf "/posts/%s" $item.slug) }}
+        {{- $expItems = $expItems | append (dict "page" . "title" $item.title "note" $item.note) }}
+      {{- end }}
+    {{- end }}
+    {{- if gt (len $expItems) 0 }}
+  <section class="side-card side-exp" aria-label="试验记录">
+    <h3 class="side-title">🌾 试验记录</h3>
+    <ul class="side-exp-list">
+      {{- range $expItems }}
+      <li>
+        <a class="side-exp-link" href="{{ .page.RelPermalink }}">{{ .title }}</a>
+        {{- with .note }}<span class="side-exp-note">{{ . }}</span>{{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+    {{- end }}
+  {{- end }}
+
+  {{- /* 简短耕夫作者条：长文章页侧栏（目录下方）与搜索页显示 */}}
+  {{- if or (eq $mode "article") (eq $mode "search") }}
+  <section class="side-card side-profile side-profile-mini">
+    <div class="side-mini-head">
+      {{- with $miniAvatarURL }}
+      <a href="{{ "/about/" | relURL }}" class="side-mini-avatar-link" aria-label="关于耕夫">
+        <img class="side-mini-avatar" src="{{ . }}" alt="耕夫的小机器人头像" width="48" height="48" loading="lazy">
+      </a>
+      {{- end }}
+      <div class="side-mini-text">
+        <div class="side-brand side-mini-brand"><a href="{{ "/about/" | relURL }}">{{ $authorName }}</a></div>
+        {{- if $motto }}<p class="side-motto side-mini-motto">{{ $motto }}</p>{{- end }}
+      </div>
+    </div>
+    <div class="side-links">
+      <a href="{{ "/about/" | relURL }}">关于我</a>
+      <span class="side-links-sep" aria-hidden="true">·</span>
+      {{- with site.Params.contact.email }}
+      {{- $parts := split . "@" }}
+      <a class="js-email" data-label="写邮件" href="mailto:{{ . }}" data-u="{{ index $parts 0 }}" data-d="{{ index $parts 1 }}" rel="nofollow">写邮件</a>
+      {{- end }}
+      <span class="side-links-sep" aria-hidden="true">·</span>
+      <a href="{{ "index.xml" | relURL }}" title="RSS 订阅" rel="alternate" type="application/rss+xml">RSS</a>
+    </div>
+  </section>
+  {{- end }}
 </aside>

@@ -3,7 +3,8 @@
      注意：升级 PaperMod 版本时请对照 themes/PaperMod/layouts/_partials/head.html 同步差异。 */ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- if hugo.IsProduction | or (eq site.Params.env "production") | and (ne .Params.robotsNoIndex true) }}
+{{- $isEmptyCategory := and (eq .Kind "term") (eq .Section "categories") (eq (len .Pages) 0) }}
+{{- if and (ne .Params.robotsNoIndex true) (not $isEmptyCategory) (or hugo.IsProduction (eq site.Params.env "production")) }}
 <meta name="robots" content="index, follow">
 {{- else }}
 <meta name="robots" content="noindex, nofollow">

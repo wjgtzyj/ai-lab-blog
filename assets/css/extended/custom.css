@@ -1209,3 +1209,308 @@ body > .field-footer-tag {
         padding: 16px 18px;
     }
 }
+
+
+/* ==========================================================================
+   本轮体验优化（外部评审安全采纳项）：耕夫作者卡、分场景侧栏与本文目录、
+   分类计数、试验记录、首页单篇主推与最近更新标题、文章卡片元信息精简。
+   说明：不改正文字号行距，不改手机端既有搜索框排序，不改任何 URL。
+   ========================================================================== */
+
+/* 1. 耕夫作者卡 */
+.side-motto {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.side-links {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.side-links a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.side-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+}
+
+.side-links-sep {
+    color: var(--secondary);
+    opacity: 0.6;
+}
+
+/* 简短耕夫作者条（长文侧栏目录下方、搜索页） */
+.side-profile-mini {
+    padding: 13px 14px;
+    text-align: left;
+}
+
+.side-mini-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.side-mini-avatar-link {
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.side-mini-avatar {
+    display: block;
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--entry);
+    box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+.side-mini-text {
+    min-width: 0;
+}
+
+.side-mini-brand {
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.side-mini-motto {
+    margin-top: 3px;
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.side-profile-mini .side-links {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 12px;
+}
+
+/* 2. 分类计数靠右显示 */
+.side-cat-name {
+    min-width: 0;
+}
+
+.side-cat-count {
+    margin-left: auto;
+    padding-left: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--secondary);
+    opacity: 0.85;
+}
+
+.side-nav a.active .side-cat-count {
+    color: var(--accent);
+    opacity: 1;
+}
+
+/* 3. 侧栏「本文目录」卡 */
+.side-toc-card {
+    padding: 14px 16px;
+}
+
+.side-toc {
+    max-height: calc(100vh - var(--header-height) - 270px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.side-toc nav,
+.side-toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.side-toc ul ul {
+    margin-top: 3px;
+    padding-left: 10px;
+    border-left: 1px solid var(--border);
+}
+
+.side-toc li {
+    margin: 0;
+}
+
+.side-toc li + li {
+    margin-top: 2px;
+}
+
+.side-toc a {
+    display: block;
+    padding: 4px 6px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--content);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.side-toc ul ul a {
+    font-size: 12.5px;
+    color: var(--secondary);
+}
+
+.side-toc a:hover,
+.side-toc a:focus-visible {
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* 长文页与部分特殊页：侧栏搜索框只在手机端显示（手机端 DOM 保持不变） */
+@media screen and (min-width: 701px) {
+    .sidebar.side-mode-article .side-search,
+    .sidebar.side-mode-about .side-search,
+    .sidebar.side-mode-search .side-search {
+        display: none;
+    }
+}
+
+/* 平板竖屏（701~960px）文章页弹出的抽屉里，把搜索框也补显示出来方便顺手搜 */
+@media screen and (min-width: 701px) and (max-width: 960px) {
+    .single-page.sidebar-open .sidebar.side-mode-article .side-search {
+        display: block;
+        order: -1;
+    }
+}
+
+/* 4. 试验记录卡 */
+.side-exp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.side-exp-list li + li {
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+}
+
+.side-exp-link {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--content);
+    text-decoration: none;
+}
+
+.side-exp-link:hover {
+    color: var(--accent);
+}
+
+.side-exp-note {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--secondary);
+}
+
+/* 5. 首页耕夫推荐 + 最近更新小标题 */
+.featured-cta {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.featured-cta:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+.home-recent-title {
+    margin: 4px 2px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--secondary);
+}
+
+@media screen and (max-width: 700px) {
+    body.list .site-layout .main > .home-recent-title {
+        order: 4;
+        margin: 0 2px 0;
+    }
+}
+
+/* 6. 文章元信息精简：列表卡片去字数和单人博客冗余作者名；文章页去重复字数（圆点在项内部，不留孤点） */
+.meta-item {
+    display: inline;
+}
+
+.entry-footer .meta-wordcount,
+.entry-footer .meta-author,
+.post-meta .meta-wordcount {
+    display: none;
+}
+
+/* 紧凑微调：保证桌面 900px 高度下首页 4 张侧栏卡一屏放下、不出现内部滚动条 */
+@media screen and (min-width: 961px) {
+    .sidebar.side-mode-home {
+        gap: 12px;
+    }
+    .sidebar.side-mode-home .side-card {
+        padding: 13px 15px;
+    }
+    .side-mode-home .side-about {
+        line-height: 1.6;
+    }
+    .side-mode-home .side-motto {
+        margin-top: 6px;
+    }
+    .side-mode-home .side-links {
+        margin-top: 10px;
+        padding-top: 8px;
+    }
+    .side-mode-home .side-nav .side-title,
+    .side-mode-home .side-exp .side-title {
+        margin-bottom: 8px;
+    }
+    .side-mode-home .side-nav a {
+        padding: 6px 10px;
+    }
+    .side-mode-home .side-exp-list {
+        gap: 8px;
+    }
+    .side-mode-home .side-exp-list li + li {
+        padding-top: 8px;
+    }
+}
+
+/* 窄平板（701~960px）侧栏较窄，试验记录标题稍收字号避免单字孤行 */
+@media screen and (min-width: 701px) and (max-width: 960px) {
+    .side-mode-home .side-card.side-exp {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    .side-mode-home .side-exp-link {
+        font-size: 12.5px;
+    }
+}

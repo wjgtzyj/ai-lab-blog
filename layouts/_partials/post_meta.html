@@ -1,33 +1,46 @@
-{{- $meta := slice }}
+{{- $html := "" -}}
+{{- $n := 0 -}}
 
 {{- with .GetTerms "categories" -}}
     {{- $cats := slice -}}
     {{- range . -}}
         {{- $cats = $cats | append (printf "<a href='%s' class='post-category'>%s</a>" .RelPermalink .LinkTitle) -}}
     {{- end -}}
-    {{- $meta = $meta | append (printf "<span class='post-categories'>%s</span>" (delimit $cats " / ")) -}}
+    {{- $html = print $html "<span class='meta-item meta-cats'><span class='post-categories'>" (delimit $cats " / ") "</span></span>" -}}
+    {{- $n = add $n 1 -}}
 {{- end -}}
 
 {{- if not .Date.IsZero -}}
-    {{- $meta = $meta | append (printf "<span title='%s'>%s</span>" (.Date | time.Format "2006-01-02T15:04:05-07:00") (.Date | time.Format (default ":date_long" site.Params.DateFormat))) }}
-{{- end }}
+    {{- $dot := "" -}}
+    {{- if gt $n 0 }}{{ $dot = "<span class='meta-dot' aria-hidden='true'>&nbsp;·&nbsp;</span>" }}{{ end -}}
+    {{- $html = print $html "<span class='meta-item meta-date'>" $dot "<span title='" (.Date | time.Format "2006-01-02T15:04:05-07:00") "'>" (.Date | time.Format (default ":date_long" site.Params.DateFormat)) "</span></span>" -}}
+    {{- $n = add $n 1 -}}
+{{- end -}}
 
 {{- if (.Param "ShowReadingTime") -}}
-    {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime))) }}
-{{- end }}
+    {{- $dot := "" -}}
+    {{- if gt $n 0 }}{{ $dot = "<span class='meta-dot' aria-hidden='true'>&nbsp;·&nbsp;</span>" }}{{ end -}}
+    {{- $rt := i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime) -}}
+    {{- $html = print $html "<span class='meta-item meta-rt'>" $dot $rt "</span>" -}}
+    {{- $n = add $n 1 -}}
+{{- end -}}
 
 {{- if (.Param "ShowWordCount") -}}
-    {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "words" .WordCount | default (printf "%d words" .WordCount))) }}
-{{- end }}
+    {{- $dot := "" -}}
+    {{- if gt $n 0 }}{{ $dot = "<span class='meta-dot' aria-hidden='true'>&nbsp;·&nbsp;</span>" }}{{ end -}}
+    {{- $wc := i18n "words" .WordCount | default (printf "%d words" .WordCount) -}}
+    {{- $html = print $html "<span class='meta-item meta-wordcount'>" $dot $wc "</span>" -}}
+    {{- $n = add $n 1 -}}
+{{- end -}}
 
 {{- if not (.Param "hideAuthor") -}}
     {{- with (partial "author.html" .) }}
-        {{- $meta = $meta | append (printf "<span>%s</span>" .) }}
+        {{- $dot := "" -}}
+        {{- if gt $n 0 }}{{ $dot = "<span class='meta-dot' aria-hidden='true'>&nbsp;·&nbsp;</span>" }}{{ end -}}
+        {{- $html = print $html "<span class='meta-item meta-author'>" $dot . "</span>" -}}
     {{- end }}
 {{- end }}
 
-{{/* Combine all meta information into a single string with separators and render it as HTML.*/}}
-
-{{- with $meta }}
-    {{- delimit . "&nbsp;·&nbsp;" | safeHTML -}}
-{{- end -}}
+{{- /* 圆点放在每一项内部开头：CSS 隐藏某项时其内部圆点随之隐藏，不留下孤立圆点。
+     列表卡片（.entry-footer）隐藏字数与作者名；文章详情页（.post-meta）隐藏字数、保留作者名。 */ -}}
+{{ $html | safeHTML }}
