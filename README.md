@@ -8,6 +8,13 @@
   - **数字生活**：NAS、网盘、自动备份、数据安全与家庭数字资产整理的折腾复盘
   - **读史与人生**：借古人旧事，记一己之思。读史以识人，处世以守心
 
+## 代表作选读
+
+- [同一台 NAS 里的两块盘，不等于两份备份](https://blog.lckrzyj.top/posts/20261226-two-disks-not-one-backup/)
+- [以为每天都在自动备份，直到查出一个 12-24 的缺口](https://blog.lckrzyj.top/posts/20261225-auto-backup-missing/)
+- [匹夫无罪，怀璧其罪](https://blog.lckrzyj.top/posts/20261225-huai-bi-qi-zui/)
+- [折腾了一圈 AI 工具，我开始做减法](https://blog.lckrzyj.top/posts/20261225-ai-tools-subtraction/)
+
 ## 技术栈
 
 - 静态站点生成器：[Hugo](https://gohugo.io/) `0.173.0`（extended 版本）
