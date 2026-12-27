@@ -124,3 +124,81 @@
   }
   document.addEventListener('pjax:loaded', injectShare);
 })();
+
+
+/* 手机折叠菜单配套小交互（纯按钮 + hidden 面板，不碰主题 details 样式）：
+   1) 脚本就绪后给 <html> 加 mm-ready，才收起顶栏重复的文字链接（无 JS 时保留原顶栏入口）；
+   2) 点按钮展开/收起；点面板内链接、面板外区域或按 Esc 自动收起；
+   3) PJAX 前进后退/切页后收起面板并同步高亮当前页。 */
+(function () {
+  document.documentElement.classList.add('mm-ready');
+
+  function setOpen(open) {
+    var panel = document.getElementById('mobileMenuPanel');
+    var btn = document.getElementById('mobileMenuBtn');
+    if (!panel || !btn) return;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function syncActive() {
+    var panel = document.getElementById('mobileMenuPanel');
+    if (!panel) return;
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    panel.querySelectorAll('a[href]').forEach(function (a) {
+      var u;
+      try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+      var ap = u.pathname.replace(/\/+$/, '') || '/';
+      var on = false;
+      if (a.closest('.mm-cat-list')) {
+        var sideActive = document.querySelector('.side-nav a.active');
+        on = sideActive ? (new URL(sideActive.getAttribute('href'), location.href).pathname.replace(/\/+$/, '') === ap) : (ap === path);
+      } else {
+        on = (ap === path);
+      }
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var panel = document.getElementById('mobileMenuPanel');
+    if (!panel) return;
+    if (target.closest('#mobileMenuBtn')) {
+      setOpen(panel.hidden);
+      return;
+    }
+    if (panel.hidden) return;
+    if (target.closest('#mobileMenuPanel a')) {
+      setOpen(false);
+      return;
+    }
+    if (!target.closest('#mobileMenu')) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var panel = document.getElementById('mobileMenuPanel');
+    if (e.key === 'Escape' && panel && !panel.hidden) {
+      setOpen(false);
+      var btn = document.getElementById('mobileMenuBtn');
+      if (btn) btn.focus();
+    }
+  });
+
+  function onNav() {
+    setOpen(false);
+    syncActive();
+  }
+  document.addEventListener('pjax:loaded', onNav);
+  window.addEventListener('popstate', function () { setTimeout(onNav, 0); });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncActive);
+  } else {
+    syncActive();
+  }
+})();

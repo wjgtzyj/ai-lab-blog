@@ -36,40 +36,14 @@
     </form>
   </section>
 
-  <nav class="side-card side-nav" aria-label="站内导航">
-    <h3 class="side-title">🌱 试验田导航</h3>
-    <p class="side-nav-label">栏目</p>
+  <nav class="side-card side-nav" aria-label="栏目分类导航">
+    <h3 class="side-title">🌱 栏目分类</h3>
     <ul>
       {{- range (where (where site.Pages "Kind" "term") "Section" "categories").ByWeight }}
+      {{- if gt (len .Pages) 0 }}
       <li><a href="{{ .RelPermalink }}" class="{{ if or (eq $current .RelPermalink) (in $activeCats .RelPermalink) }}active{{ end }}">{{ .LinkTitle }}</a></li>
       {{- end }}
-    </ul>
-    <p class="side-nav-label">站内</p>
-    <ul>
-      <li><a href="{{ site.Home.RelPermalink }}" class="{{ if .IsHome }}active{{ end }}">首页</a></li>
-      <li><a href="{{ "/archives/" | relURL }}" class="{{ if eq $current ("/archives/" | relURL) }}active{{ end }}">归档</a></li>
-      <li><a href="{{ "/about/" | relURL }}" class="{{ if eq $current ("/about/" | relURL) }}active{{ end }}">关于我</a></li>
-    </ul>
-  </nav>
-
-  <section class="side-card">
-    <h3 class="side-title">📝 最新日志</h3>
-    <ul class="side-posts">
-      {{- range first 5 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
-      <li>
-        <a href="{{ .RelPermalink }}">
-          <span class="side-post-title">{{ .Title }}</span>
-          <span class="side-post-date">{{ .Date.Format "2006-01-02" }}</span>
-        </a>
-      </li>
       {{- end }}
     </ul>
-  </section>
-
-  {{- with site.Params.sidebar.motto }}
-  <section class="side-quote">
-    <span class="side-quote-leaf">🌾</span>
-    <p>{{ . }}</p>
-  </section>
-  {{- end }}
+  </nav>
 </aside>

@@ -162,17 +162,6 @@ html {
     min-height: 0;
 }
 
-.post-entry {
-    background-image:
-        linear-gradient(100deg,
-            color-mix(in srgb, var(--entry) 94%, transparent) 0%,
-            color-mix(in srgb, var(--entry) 86%, transparent) 58%,
-            color-mix(in srgb, var(--entry) 58%, transparent) 100%),
-        var(--field-card-bg);
-    background-size: cover;
-    background-position: center 68%;
-    background-repeat: no-repeat;
-}
 
 .post-entry:hover {
     transform: translateY(-2px);
@@ -1013,4 +1002,210 @@ body > .field-footer-tag {
 /* 留言框：隐藏「网址」输入框（访客只需要昵称和邮箱，网址栏用不上还占地方） */
 #artalk .atk-header .atk-link {
     display: none;
+}
+
+
+/* ==========================================================================
+   第二阶段：视觉与导航减法（手选代表作、纯色文章卡、手机菜单、空栏目隐藏）
+   说明：正文字号与行距按第 12 条保持不变，不在此覆盖 .post-content 字号。
+   ========================================================================== */
+
+/* 1. 手选代表作区：干净纸面卡，不铺水彩底纹，不放大封面 */
+.featured-picks {
+    margin: 0 0 var(--gap) 0;
+    padding: 18px 20px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.featured-picks-title {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+}
+.featured-primary-link {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--primary);
+}
+.featured-primary-link:hover {
+    color: var(--accent);
+}
+.featured-reason {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--secondary);
+}
+.featured-secondary {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 10px 0 0;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.featured-secondary li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.featured-tag {
+    flex-shrink: 0;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+.featured-secondary a {
+    color: var(--primary);
+    font-weight: 500;
+}
+.featured-secondary a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+/* 2. 手机折叠菜单默认隐藏，只在 <=700px 出现 */
+.mobile-menu-wrap {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    /* 顶栏只保留：站名（左） + 音乐键、菜单按钮、深色切换（右），不挤 360px。
+       未加载 JS 时不隐藏原菜单文字项（渐进增强，不依赖 JS 也能找到入口）。 */
+    .header-nav {
+        flex-wrap: nowrap;
+    }
+    .header-nav #menu {
+        overflow: visible;
+    }
+    .mm-ready .header-nav #menu > li:not(.menu-music-item) {
+        display: none;
+    }
+    .mobile-menu-wrap {
+        display: none;
+        position: relative;
+        align-self: center;
+        line-height: normal;
+        margin-left: 4px;
+    }
+    .mm-ready .mobile-menu-wrap {
+        display: block;
+    }
+    .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--entry);
+        color: var(--accent);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    .mobile-menu-btn[aria-expanded="true"] {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+    }
+    .mobile-menu-panel {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: min(272px, calc(100vw - 28px));
+        padding: 10px 12px 12px;
+        border-radius: 14px;
+        background: var(--entry);
+        border: 1px solid var(--border);
+        box-shadow: 0 14px 36px rgba(20, 60, 35, 0.20);
+        z-index: 90;
+        line-height: 1.5;
+        white-space: normal;
+    }
+    .mobile-menu-panel[hidden] {
+        display: none !important;
+    }
+    .mm-group-title {
+        margin: 8px 4px 4px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--secondary);
+    }
+    .mm-group-title:first-child {
+        margin-top: 2px;
+    }
+    .mm-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .mm-list li {
+        margin: 0;
+    }
+    .mobile-menu-panel .mm-list a {
+        display: block;
+        padding: 9px 10px;
+        border-radius: 9px;
+        font-size: 15px;
+        font-weight: 400;
+        color: var(--primary);
+        text-decoration: none;
+        line-height: 1.4;
+    }
+    .mobile-menu-panel .mm-list a:hover {
+        background: var(--accent-soft);
+        color: var(--accent);
+    }
+    .mobile-menu-panel .mm-list a.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    /* 手机首页排序：横幅(1) → 侧栏搜索框(2) → 一篇代表作(3) → 文章卡(4)；隐藏另两篇补充链接 */
+    .featured-picks {
+        margin: 0 0 14px 0;
+        padding: 14px 16px;
+    }
+    .featured-primary-link {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+    .featured-reason {
+        font-size: 13.5px;
+        line-height: 1.65;
+        margin-top: 5px;
+    }
+    .featured-secondary {
+        display: none;
+    }
+    body.list .site-layout .main > .featured-picks {
+        order: 3;
+    }
+}
+
+/* 窄平板（701px–960px）尚未切手机单列，代表作保持简洁紧凑 */
+@media screen and (min-width: 701px) and (max-width: 960px) {
+    .featured-picks {
+        padding: 16px 18px;
+    }
 }
