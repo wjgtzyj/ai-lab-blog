@@ -20,6 +20,16 @@ outputs:
     - JSON
 
 params:
+  # 首页浏览器标签标题（仅首页使用；文章、分类页标题格式不变）
+  homeTitle: "数字试验田｜耕夫的 AI 实践、数字生活与读史随笔"
+  # 首页手选代表作：第 1 项为主推代表作，其余项为简洁文字链接（手机端只展示第 1 项）
+  featuredPicks:
+    - slug: "20261225-auto-backup-missing"
+      reason: "设了自动备份不等于真的在跑：两台设备悄悄断档的复盘，附普通人三步自查法。"
+    - slug: "20261225-ai-tools-subtraction"
+      label: "AI 工具"
+    - slug: "20261225-huai-bi-qi-zui"
+      label: "读史随笔"
   env: production
   # 百度统计：tongji.baidu.com 添加站点后，填 hm.js? 后面那串 ID
   baiduAnalyticsId: "5848599f5e35233e6207e45355604b4c"

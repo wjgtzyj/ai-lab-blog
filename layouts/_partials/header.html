@@ -57,6 +57,43 @@
             </li>
             {{- end }}
         </ul>
+        {{- /* 手机端专用折叠菜单：桌面 CSS 隐藏；放在 #menu 外避免被 .menu 的 overflow-x:auto 和 PaperMod 的 details 样式影响 */}}
+        <div class="mobile-menu-wrap">
+            <div class="mobile-menu" id="mobileMenu">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenuPanel" aria-label="网站菜单（含分类、归档入口）">
+                    <svg class="mm-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <span>菜单</span>
+                </button>
+                <div class="mobile-menu-panel" id="mobileMenuPanel" hidden>
+                    <p class="mm-group-title">栏目分类</p>
+                    <ul class="mm-list mm-cat-list">
+                        {{- $mmCurrent := .RelPermalink }}
+                        {{- $mmActiveCats := slice }}
+                        {{- if and (eq .Kind "page") (eq .Section "posts") }}
+                            {{- range .GetTerms "categories" }}
+                                {{- $mmActiveCats = $mmActiveCats | append .RelPermalink }}
+                            {{- end }}
+                        {{- end }}
+                        {{- range (where (where site.Pages "Kind" "term") "Section" "categories").ByWeight }}
+                        {{- if gt (len .Pages) 0 }}
+                        <li><a href="{{ .RelPermalink }}" class="{{ if or (eq $mmCurrent .RelPermalink) (in $mmActiveCats .RelPermalink) }}active{{ end }}">{{ .LinkTitle }}</a></li>
+                        {{- end }}
+                        {{- end }}
+                    </ul>
+                    <p class="mm-group-title">站点入口</p>
+                    <ul class="mm-list">
+                        <li><a href="{{ site.Home.RelPermalink }}" class="{{ if .IsHome }}active{{ end }}">首页</a></li>
+                        <li><a href="{{ "/archives/" | relURL }}" class="{{ if eq .RelPermalink ("/archives/" | relURL) }}active{{ end }}">归档</a></li>
+                        <li><a href="{{ "/about/" | relURL }}" class="{{ if eq .RelPermalink ("/about/" | relURL) }}active{{ end }}">关于我</a></li>
+                        <li><a href="{{ "/search.html" | relURL }}" class="{{ if eq .RelPermalink ("/search.html" | relURL) }}active{{ end }}">站内搜索</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
         {{- $lsenabled := (or (not site.Params.disableThemeToggle) (and (not site.Params.disableLangToggle) (hugo.IsMultilingual))) }}
         {{- if $lsenabled }}
         <div class="logo-switches nav-switches">

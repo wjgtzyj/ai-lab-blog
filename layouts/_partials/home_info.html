@@ -17,14 +17,33 @@
 {{- end }}
 {{- end }}
 
-{{- with site.Params.homeInfoParams }}
-<article class="first-entry home-info">
-    <header class="entry-header">
-        <h2>{{ .Title | markdownify }}</h2>
-    </header>
-    <div class="entry-content md-content">
-        {{ $opts := dict "display" "block" }}
-        {{ .Content | $.Page.RenderString $opts }}
-    </div>
-</article>
+{{- /* 手选代表作区（配置在 hugo.yaml 的 params.featuredPicks）：
+     桌面显示第 1 篇代表作 + 后两篇简洁文字链接；手机只显示第 1 篇代表作，不塞分类胶囊 */ -}}
+{{- with site.Params.featuredPicks }}
+{{- if gt (len .) 0 }}
+{{- $picks := . }}
+{{- $first := index . 0 }}
+<nav class="featured-picks" aria-label="耕夫手选代表作">
+  <p class="featured-picks-title">第一次来，先看这篇代表作</p>
+  {{- with site.GetPage (printf "/posts/%s" $first.slug) }}
+  <div class="featured-primary">
+    <a class="featured-primary-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with $first.reason }}
+    <p class="featured-reason">{{ . }}</p>
+    {{- end }}
+  </div>
+  {{- end }}
+  {{- if gt (len $picks) 1 }}
+  <ul class="featured-secondary">
+    {{- range $i, $item := $picks }}
+    {{- if gt $i 0 }}
+      {{- with site.GetPage (printf "/posts/%s" $item.slug) }}
+    <li><span class="featured-tag">{{ $item.label | default "延伸阅读" }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    {{- end }}
+    {{- end }}
+  </ul>
+  {{- end }}
+</nav>
+{{- end }}
 {{- end }}

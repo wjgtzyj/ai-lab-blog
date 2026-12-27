@@ -14,10 +14,6 @@
 
 <head>
     {{- partial "head.html" . }}
-    {{- /* 卡片底图优先用 WebP（体积约为 JPG 的三分之一），没有再退回 JPG */}}
-    {{- with or (resources.Get "images/field-card-bg.webp") (resources.Get "images/field-card-bg.jpg") }}
-    <style>:root { --field-card-bg: url("{{ .RelPermalink }}"); }</style>
-    {{- end }}
 </head>
 
 {{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
